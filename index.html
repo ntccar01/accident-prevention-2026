@@ -513,11 +513,27 @@
     background: #0b1220;
     border-radius: 16px;
     border: 1px solid var(--border);
-    padding: 12px;
+    padding: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    overflow: hidden;
+  }
+  .scene-canvas img.scene-img {
+    width: 100%;
+    height: 100%;
+    max-height: clamp(270px, 50vh, 430px);
+    object-fit: contain;
+    border-radius: 12px;
+    cursor: zoom-in;
+    display: block;
+  }
+  .scene-zoom-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
   }
   .scene-canvas svg { width: 100%; height: clamp(250px, 44vh, 390px); }
   .scene-info { display: flex; flex-direction: column; justify-content: center; }
@@ -1278,7 +1294,8 @@
       q: "「明明是對方自己違規撞我、害他自己摔車受傷，我趕著上班就開走了，反正我沒錯，應該不算肇事逃逸吧？」",
       stampMain: "照樣成立肇事逃逸罪！",
       stampSub: "公訴罪・和解也無法撤告",
-      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="0" y="150" width="380" height="90" fill="#1e293b"/><line x1="0" y1="195" x2="380" y2="195" stroke="#f59e0b" stroke-width="3" stroke-dasharray="18 12"/><rect x="220" y="110" width="110" height="38" rx="10" fill="#38bdf8"/><circle cx="246" cy="150" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="304" cy="150" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><text x="275" y="134" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">沒錯卻開走</text><circle cx="90" cy="152" r="18" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="3"/><text x="90" y="157" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="900">傷者倒地</text></svg>`,
+      img: "assets/step2_scene1.webp",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/></svg>`,
       res: `<ul>
         <li>⚖️ <strong>刑法第 185-4 條</strong>：致人傷害逃逸處 <strong>6 月～5 年徒刑</strong>；致死或重傷處 <strong>1 年～7 年徒刑</strong>！</li>
         <li>🚨 <strong>無過失仍成立犯罪</strong>：就算車禍你完全沒錯，跑掉一樣算肇逃（法律僅規定「得減輕或免除其刑」，不是直接無罪！）。</li>
@@ -1313,7 +1330,10 @@
     const sc = SCENES[idx];
     document.getElementById('sceneTitle').textContent = sc.title;
     document.getElementById('sceneQuestion').textContent = sc.q;
-    document.getElementById('sceneCanvas').innerHTML = `${sc.svg}<div class="html-stamp" id="sceneStamp"><div class="st-main">${sc.stampMain}</div><div class="st-sub">${sc.stampSub}</div></div>`;
+    const visual = sc.img
+      ? `<img class="scene-img" src="${sc.img}" alt="${sc.title}" onclick="openLightbox('${sc.img}', '${sc.title}')" title="點擊全螢幕放大" /><button type="button" class="card-mini-btn scene-zoom-btn" onclick="openLightbox('${sc.img}', '${sc.title}')">🔍 放大</button>`
+      : sc.svg;
+    document.getElementById('sceneCanvas').innerHTML = `${visual}<div class="html-stamp" id="sceneStamp"><div class="st-main">${sc.stampMain}</div><div class="st-sub">${sc.stampSub}</div></div>`;
     const r = document.getElementById('sceneResult');
     r.innerHTML = sc.res;
     r.classList.remove('show');
