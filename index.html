@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>肇事預防與處理｜道安講習 40 分鐘互動教材（2026 最新版）</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-soft: #273449;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --purple: #a855f7;
+    --border: rgba(148, 163, 184, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 60%, #090d16 100%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 頂部單行導覽列 */
+  header {
+    flex-shrink: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    background: linear-gradient(135deg, #ef4444, #f59e0b);
+    color: #fff;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .brand h1 { font-size: clamp(0.92rem, 1.15vw, 1.08rem); font-weight: 900; color: #fff; white-space: nowrap; }
+
+  .nav-steps { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; }
+  .nav-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+    font-weight: 700;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: #fff; border-color: var(--accent); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
+  }
+  .nav-time { font-size: 0.7rem; background: rgba(255,255,255,0.16); padding: 1px 4px; border-radius: 4px; }
+
+  .header-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .tool-btn {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .tool-btn:hover { background: var(--accent); color: #0f172a; }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 7px;
+    border-radius: 8px;
+  }
+  .timer-display {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--amber);
+    min-width: 46px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: var(--bg-card-soft);
+    color: #fff;
+    border: none;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .timer-btn:hover { background: var(--accent); color: #0f172a; }
+
+  /* 主內容區 */
+  main {
+    flex: 1;
+    min-height: 0;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(10px, 1.6vh, 18px) 20px clamp(8px, 1.2vh, 14px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .section { display: none; animation: fadeIn 0.3s ease; flex: 1; flex-direction: column; }
+  .section.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(8px, 1.5vh, 14px);
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .section-tag { color: var(--accent); font-weight: 800; font-size: clamp(0.78rem, 1.1vh, 0.9rem); margin-bottom: 2px; }
+  .section-title { font-size: clamp(1.3rem, 2.4vh, 1.82rem); font-weight: 900; line-height: 1.2; }
+  .section-sub { color: var(--text-muted); font-size: clamp(0.84rem, 1.3vh, 0.96rem); margin-top: 3px; }
+
+  .hl { color: #fde047; font-weight: 800; }
+  .hl-red, .quiz-exp b, .scene-result strong, .new-detail b {
+    color: #ff5c6c;
+    font-weight: 900;
+    background: rgba(255, 92, 108, 0.14);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .ghost-btn {
+    background: var(--bg-card);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+  .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cta-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* 子分頁按鈕 */
+  .sub-tabs { display: flex; gap: 8px; margin-bottom: clamp(10px, 1.4vh, 14px); flex-wrap: wrap; flex-shrink: 0; }
+  .sub-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: clamp(0.86rem, 1.35vh, 0.96rem);
+    font-weight: 800;
+  }
+  .sub-btn.active { background: var(--accent); color: #0f172a; border-color: transparent; }
+  .sub-panel { display: none; flex: 1; animation: fadeIn 0.3s ease; }
+  .sub-panel.active { display: flex; flex-direction: column; }
+
+  /* ===== STEP 1：每頁 2 張超大 3D 翻牌 ===== */
+  .flip-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .group-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .group-btn.active { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-color: transparent; }
+  .flip-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex: 1;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) { .flip-grid-2 { grid-template-columns: 1fr; } }
+  .flip-card { perspective: 1200px; height: clamp(340px, 60vh, 490px); cursor: pointer; }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    padding: clamp(18px, 2.6vh, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid var(--border);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  }
+  .flip-front { background: linear-gradient(155deg, #1e293b, #141d2e); }
+  .flip-front:hover { border-color: var(--amber); }
+  .flip-back {
+    background: linear-gradient(155deg, #12332a, #172033);
+    border-color: rgba(34, 197, 94, 0.6);
+    transform: rotateY(180deg);
+  }
+  .card-badge {
+    display: inline-flex;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    width: fit-content;
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--accent);
+  }
+  .flip-back .card-badge { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+  .card-title { font-size: clamp(1.35rem, 2.4vh, 1.72rem); font-weight: 900; margin-top: 8px; }
+  .card-illus {
+    background: rgba(11, 18, 32, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 8px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .card-illus svg { width: 100%; height: clamp(120px, 21vh, 185px); }
+  .old-box {
+    background: rgba(15, 23, 42, 0.78);
+    border-radius: 12px;
+    padding: 12px 16px;
+    border-left: 5px solid var(--danger);
+    font-size: clamp(1rem, 1.7vh, 1.2rem);
+    line-height: 1.48;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--amber);
+    font-weight: 900;
+    background: rgba(245, 158, 11, 0.14);
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .new-val { font-size: clamp(1.4rem, 2.5vh, 1.85rem); font-weight: 900; color: #86efac; margin-top: 8px; }
+  .new-detail { font-size: clamp(1.04rem, 1.78vh, 1.24rem); line-height: 1.62; color: #f8fafc; }
+
+  /* ===== STEP 2：肇事逃逸 3 大爭議判案 ===== */
+  .scene-tabs { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; flex-shrink: 0; }
+  .scene-tab {
+    flex: 1;
+    min-width: 210px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    color: #e2e8f0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: clamp(0.88rem, 1.38vh, 1rem);
+    font-weight: 800;
+    text-align: left;
+  }
+  .scene-tab.active { border-color: var(--danger); background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(30, 41, 59, 0.95)); color: #fff; }
+  .scene-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(16px, 2.4vh, 26px);
+    align-items: stretch;
+  }
+  @media (max-width: 880px) { .scene-stage { grid-template-columns: 1fr; } }
+  .scene-canvas {
+    background: #0b1220;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .scene-canvas svg { width: 100%; height: clamp(250px, 44vh, 390px); }
+  .scene-info { display: flex; flex-direction: column; justify-content: center; }
+  .scene-info h3 { font-size: clamp(1.32rem, 2.3vh, 1.65rem); font-weight: 900; margin-bottom: 12px; }
+  .scene-q {
+    background: rgba(245, 158, 11, 0.14);
+    border-left: 5px solid var(--amber);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: clamp(1.06rem, 1.8vh, 1.24rem);
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+  .reveal-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 1.12rem;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .scene-result {
+    display: none;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid rgba(239, 68, 68, 0.55);
+    border-radius: 14px;
+    padding: 14px 16px;
+    animation: fadeIn 0.3s ease;
+  }
+  .scene-result.show { display: block; }
+  .scene-result ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .scene-result li { font-size: clamp(1rem, 1.65vh, 1.16rem); line-height: 1.5; }
+  @keyframes stampPop { 0% { transform: scale(2.3) rotate(-18deg); opacity: 0; } 100% { transform: scale(1) rotate(-10deg); opacity: 1; } }
+  .html-stamp {
+    position: absolute;
+    display: none;
+    background: rgba(185, 28, 28, 0.94);
+    border: 4px solid #fef08a;
+    border-radius: 14px;
+    padding: 14px 24px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+  .html-stamp.show { display: block; animation: stampPop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
+  .st-main { color: #fef08a; font-size: clamp(1.35rem, 2.6vh, 1.9rem); font-weight: 900; }
+  .st-sub { color: #fff; font-size: clamp(0.92rem, 1.45vh, 1.1rem); font-weight: 800; margin-top: 4px; }
+
+  /* ===== STEP 3：放撥拍移等 互動排序＋國道防二次事故 ===== */
+  .order-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .order-grid { grid-template-columns: repeat(2, 1fr); } }
+  .step-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(12px, 1.8vh, 18px) 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-card:hover { border-color: var(--amber); transform: translateY(-3px); }
+  .step-card.done {
+    background: linear-gradient(155deg, rgba(34, 197, 94, 0.22), #162436);
+    border-color: #22c55e;
+  }
+  .step-card.wrong { animation: shake 0.35s; border-color: var(--danger); }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+  .step-card.done .step-num { background: #22c55e; color: #052e16; }
+  .step-word { font-size: clamp(1.5rem, 2.8vh, 2.1rem); font-weight: 900; color: #fde047; }
+  .step-desc { font-size: clamp(0.86rem, 1.4vh, 1rem); color: #e2e8f0; line-height: 1.45; }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; flex: 1; align-items: stretch; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  .info-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: clamp(16px, 2.4vh, 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .info-card h4 {
+    font-size: clamp(1.22rem, 2.1vh, 1.52rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card li, .info-card p { font-size: clamp(1rem, 1.68vh, 1.18rem); color: #e2e8f0; line-height: 1.6; }
+  .info-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .date-chip { font-size: 0.78rem; background: rgba(245, 158, 11, 0.22); color: #fcd34d; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+
+  /* ===== STEP 4：黃金時間軸＋2026 強制險 300 萬車險配對器 ===== */
+  .tl-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .tl-bar { grid-template-columns: repeat(3, 1fr); } }
+  .tl-node {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tl-node.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.16); transform: translateY(-2px); }
+  .tl-time { font-size: clamp(1.1rem, 2vh, 1.45rem); font-weight: 900; color: #fde047; }
+  .tl-lbl { font-size: clamp(0.82rem, 1.3vh, 0.94rem); color: #e2e8f0; font-weight: 800; margin-top: 4px; }
+  .tl-detail-box {
+    flex: 1;
+    background: var(--bg-card);
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    border-radius: 18px;
+    padding: clamp(18px, 2.6vh, 26px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .tl-detail-box h3 { font-size: clamp(1.32rem, 2.3vh, 1.7rem); color: #fff; font-weight: 900; }
+  .tl-detail-box p { font-size: clamp(1.04rem, 1.8vh, 1.24rem); color: #e2e8f0; line-height: 1.65; }
+
+  /* 車險配對器 */
+  .ins-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ins-btn {
+    background: var(--bg-card);
+    color: #cbd5e1;
+    border: 2px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.96rem;
+  }
+  .ins-btn.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+  .cov-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 820px) { .cov-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cov-box {
+    background: #111a2c;
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    opacity: 0.45;
+    transition: all 0.25s;
+  }
+  .cov-box.lit {
+    opacity: 1;
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.18);
+    transform: translateY(-3px);
+  }
+  .cov-icon { font-size: 1.8rem; margin-bottom: 4px; }
+  .cov-name { font-size: 0.96rem; font-weight: 900; color: #fff; }
+  .cov-tag { font-size: 0.82rem; font-weight: 800; margin-top: 4px; color: #94a3b8; }
+  .cov-box.lit .cov-tag { color: #86efac; }
+
+  /* ===== STEP 5：快問快答 ===== */
+  .quiz-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(16px, 2.4vh, 24px);
+    max-width: 940px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .quiz-progress { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+  .quiz-score { background: rgba(34, 197, 94, 0.18); color: #86efac; padding: 4px 12px; border-radius: 999px; font-weight: 900; }
+  .quiz-q { font-size: clamp(1.15rem, 2.05vh, 1.4rem); font-weight: 900; line-height: 1.42; margin-bottom: 16px; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 680px) { .quiz-opts { grid-template-columns: 1fr; } }
+  .opt-btn {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    color: #fff;
+    padding: clamp(12px, 1.7vh, 16px) 16px;
+    border-radius: 12px;
+    font-size: clamp(0.94rem, 1.5vh, 1.06rem);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: #22c55e; color: #dcfce7; }
+  .opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; color: #fee2e2; }
+  .quiz-exp {
+    display: none;
+    background: rgba(15, 23, 42, 0.88);
+    border-left: 4px solid var(--amber);
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: clamp(0.92rem, 1.45vh, 1.04rem);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .quiz-exp.show { display: block; animation: fadeIn 0.3s ease; }
+
+  footer {
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid var(--border);
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .foot-nav { display: flex; gap: 8px; }
+  @media (max-width: 1120px) { .brand-badge, .nav-time { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">40 分鐘實戰</span>
+    <h1>肇事預防與處理（2026 最新版）</h1>
+  </div>
+  <nav class="nav-steps" aria-label="課程章節">
+    <button class="nav-btn active" onclick="goStep(0)">1. 隱形盲點 <span class="nav-time">6分</span></button>
+    <button class="nav-btn" onclick="goStep(1)">2. 肇逃紅線 <span class="nav-time">7分</span></button>
+    <button class="nav-btn" onclick="goStep(2)">3. 放撥拍移等 <span class="nav-time">9分</span></button>
+    <button class="nav-btn" onclick="goStep(3)">4. 時間軸＆保險 <span class="nav-time">10分</span></button>
+    <button class="nav-btn" onclick="goStep(4)">5. 調解防坑 <span class="nav-time">8分</span></button>
+  </nav>
+  <div class="header-tools">
+    <button class="tool-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+    <div class="timer-box" title="40 分鐘授課倒數計時器">
+      <span class="timer-display" id="timerDisplay">40:00</span>
+      <button class="timer-btn" id="timerToggle" onclick="toggleTimer()">開始</button>
+      <button class="timer-btn" onclick="resetTimer()">重設</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== STEP 1：預防篇（4 大隱形盲點翻牌，每頁 2 張） ==================== -->
+  <section class="section active" id="step-0">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 1｜預防篇：前兩課沒講的 4 大隱形肇事盲點（建議 6 分鐘）</div>
+        <h2 class="section-title">先別翻牌！這 4 種日常習慣為什麼最常害人出車禍？</h2>
+      </div>
+      <div class="flip-controls">
+        <button class="group-btn active" id="fgBtn0" onclick="setFlipPage(0)">第 1 頁：起駛＆迴車逆向</button>
+        <button class="group-btn" id="fgBtn1" onclick="setFlipPage(1)">第 2 頁：搶黃燈＆對向轉彎</button>
+        <button class="ghost-btn" onclick="flipAll(true)">翻開本頁</button>
+        <button class="ghost-btn" onclick="flipAll(false)">蓋上本頁</button>
+      </div>
+    </div>
+    <div class="flip-grid-2" id="flipGrid"></div>
+  </section>
+
+  <!-- ==================== STEP 2：紅線篇（肇事逃逸 3 大爭議判案） ==================== -->
+  <section class="section" id="step-1">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 2｜紅線篇：肇事逃逸 3 大爭議判決（建議 7 分鐘）</div>
+        <h2 class="section-title">沒撞到人、甚至「我沒錯」直接開走，算不算肇逃？</h2>
+        <p class="section-sub">先讓全場舉手投票，再點擊紅色按鈕揭曉刑法 185-4 條、道交 62 條與 2026/11 大法庭最新見解！</p>
+      </div>
+    </div>
+
+    <div class="scene-tabs">
+      <button class="scene-tab active" onclick="selectScene(0)">🚨 爭議一：對方闖紅燈撞我，我沒錯直接開走？</button>
+      <button class="scene-tab" onclick="selectScene(1)">🚨 爭議二：A3 沒人受傷，留張紙條寫電話就走？</button>
+      <button class="scene-tab" onclick="selectScene(2)">🚨 爭議三：真的沒感覺到擦撞，監理站會吊照嗎？</button>
+    </div>
+
+    <div class="scene-stage">
+      <div class="scene-canvas" id="sceneCanvas"></div>
+      <div class="scene-info">
+        <h3 id="sceneTitle"></h3>
+        <div class="scene-q" id="sceneQuestion"></div>
+        <button class="reveal-btn" id="revealBtn" onclick="revealScene()">⚖️ 揭曉法律判決結果！</button>
+        <div class="scene-result" id="sceneResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3：現場篇（放撥拍移等＋國道防二次事故） ==================== -->
+  <section class="section" id="step-2">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 3｜現場篇：車禍發生當下怎麼保命？（建議 9 分鐘）</div>
+        <h2 class="section-title">出車禍腦袋一片空白？記住「放・撥・拍・移・等」5 口訣！</h2>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s3', 0, this)">🎯 互動排序：一般道路「放撥拍移等」＋移車紅綠燈</button>
+      <button class="sub-btn" onclick="selectSub('s3', 1, this)">🛣️ 高速公路防二次事故＆現場 4 大保命叮嚀</button>
+    </div>
+
+    <!-- s3-0：互動排序 -->
+    <div class="sub-panel active" id="s3-0">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <p id="orderHint" style="font-size:1.05rem; font-weight:800; color:#fde047;">👆 請全場喊出正確順序，由講師依序點擊下方卡片（目前要點：第 1 步）！</p>
+        <button class="ghost-btn" onclick="resetOrder()">🔄 重新洗牌挑戰</button>
+      </div>
+      <div class="order-grid" id="orderGrid"></div>
+      <div class="two-col" style="margin-top:4px;">
+        <div class="info-card" style="border-color:rgba(239,68,68,0.5);">
+          <h4>🔴 紅燈：絕對不能隨便移車！ <span class="date-chip">A1 死亡 / A2 受傷</span></h4>
+          <ul>
+            <li>有人<span class="hl-red">死亡或重傷</span>，或有人受傷但<span class="hl-red">雙方未同意移車</span> → <b>保持現場原狀</b>，立刻救護並報警（110 / 119 / 112）。</li>
+            <li>若輕傷且雙方都同意移車，也必須先<span class="hl">拍照定位</span>才能移至路旁。</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(34,197,94,0.5);">
+          <h4>🟢 綠燈：拍完照趕快移到路邊！ <span class="date-chip">A3 無人傷亡</span></h4>
+          <ul>
+            <li>車還能開、沒人受傷 → <span class="hl">快速拍「遠景標線＋近景撞點＋四輪定位」</span>後馬上移到路邊安全處。</li>
+            <li>無人傷亡車又能開卻<span class="hl-red">霸占車道不移車妨礙交通</span>，可依道交 62 條開罰 <span class="hl-red">600～1,800 元</span>！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- s3-1：國道防二次事故＋4 大叮嚀 -->
+    <div class="sub-panel" id="s3-1">
+      <div class="two-col">
+        <div class="info-card" style="border-color:rgba(245,158,11,0.5);">
+          <h4>🛣️ 高速公路防止「二次事故」保命 SOP <span class="date-chip">國道必背</span></h4>
+          <ul>
+            <li><b>1. 開雙黃燈、穿反光背心</b>（若車上有備妥），下車永遠<span class="hl-red">面對來車方向</span>警戒。</li>
+            <li><b>2. 擺放故障標誌</b>：國道車速快，三角警告牌應放於車後 <span class="hl-red">100 公尺以上</span>處（一般道路 30～100 公尺）。</li>
+            <li><b>3. 人員立刻撤離</b>：所有乘客迅速退到<span class="hl-red">護欄外或安全處所</span>，絕不可站在車道或車旁聊天看車損！</li>
+            <li><b>4. 快速通報</b>：撥打 110 / 1968 或用「高速公路 1968 App」一鍵定位報案。</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>⚠️ 現場最容易漏掉的 4 大保命叮嚀 <span class="date-chip">實戰防坑</span></h4>
+          <ul>
+            <li><b>確認駕駛人身分</b>：第一時間拍下／確認是誰開的車，<span class="hl-red">防止對方找人頂替冒充</span>逃避酒駕或無照責任！</li>
+            <li><b>保全人證與監視器</b>：記下目擊證人電話，立刻觀察周邊店家／路口監視器，請員警協助調閱（很多只存 7 天！）。</li>
+            <li><b>機車倒地「漏油防滑」</b>：撞擊後油箱破裂漏油極易造成後方機車摔車，應立即以<span class="hl-red">木屑或沙子覆蓋吸附</span>再清除。</li>
+            <li><b>務必撤除三角牌</b>：現場排除離開前，記得把故障標誌收走。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4：理賠篇（黃金時間軸＆2026 強制險 300 萬） ==================== -->
+  <section class="section" id="step-3">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 4｜理賠篇：事故後黃金時間軸＆2026 強制險大升級（建議 10 分鐘）</div>
+        <h2 class="section-title">出事後什麼時候該做什麼？「我有保強制險」真的夠嗎？</h2>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s4', 0, this)">📅 事故後黃金時間軸（點節點看詳情）</button>
+      <button class="sub-btn" onclick="selectSub('s4', 1, this)">🛡️ 2026 強制險 300 萬新制＆車險理賠配對器</button>
+    </div>
+
+    <!-- s4-0：黃金時間軸 -->
+    <div class="sub-panel active" id="s4-0">
+      <div class="tl-bar" id="tlBar"></div>
+      <div class="tl-detail-box" id="tlDetail"></div>
+    </div>
+
+    <!-- s4-1：2026 強制險 300 萬＆車險配對器 -->
+    <div class="sub-panel" id="s4-1">
+      <div class="info-card" style="margin-bottom:12px; border-color:rgba(245,158,11,0.55); padding:14px 18px;">
+        <h4 style="margin-bottom:6px;">🔥 2026/07/01 強制險保額大升級（保費不漲！） <span class="date-chip">以「事故日」為準</span></h4>
+        <p style="font-size:clamp(0.96rem,1.6vh,1.12rem);">
+          • 死亡給付：200 萬 → <span class="hl-red">300 萬元</span>　｜　失能給付（15 級）：最高 200 萬 → <span class="hl-red">300 萬元</span>（最低 5 萬 → <span class="hl-red">8 萬元</span>）<br/>
+          • 傷害醫療維持 <span class="hl">20 萬元</span>（含病房差額 1,500/日、膳食 180/日、看護 1,200/日限 30 日、接送費 2 萬）→ 每人總上限 220 萬 → <span class="hl-red">320 萬元</span>（舊保單自動升級！）。<br/>
+          • 被肇逃、無保車、失竊車或<span class="hl">未投保微電車</span>撞傷 → 找「<b>特別補償基金</b>」（免付費專線 <span class="hl">0800-565678</span>）先申請補償！
+        </p>
+      </div>
+
+      <div class="info-card" style="flex:1; padding:14px 18px;">
+        <h4 style="margin-bottom:8px;">🎮 互動車險配對器：點選險種，立刻看「到底賠誰？」</h4>
+        <div class="ins-picker" id="insPicker"></div>
+        <div class="cov-grid" id="covGrid"></div>
+        <p id="insNote" style="font-size:clamp(0.96rem,1.6vh,1.14rem); color:#fde047; font-weight:800;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 5：善後篇（和解 3 大防坑＆壓軸 5 題搶答） ==================== -->
+  <section class="section" id="step-4">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 5｜善後篇：和解調解 3 大防坑指南＆壓軸搶答（建議 8 分鐘）</div>
+        <h2 class="section-title">和解書簽錯一個字就虧大了！最後 5 題測驗總複習</h2>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s5', 0, this)">⚠️ 求償 6 項目＆和解調解 3 大防坑紅線</button>
+      <button class="sub-btn" onclick="selectSub('s5', 1, this)">🏆 壓軸 5 題實戰快問快答</button>
+    </div>
+
+    <!-- s5-0：三責、求償與防坑 -->
+    <div class="sub-panel active" id="s5-0">
+      <div class="two-col">
+        <div class="info-card">
+          <h4>💰 肇事三大責任＆求償 6 大項目</h4>
+          <ul>
+            <li><b>三大責任</b>：刑事（過失傷害／致死）、民事（金錢賠償）、行政（罰鍰／吊照／講習）。</li>
+            <li><b>財產損失 5 項</b>：① 醫療費 ② 車輛與財物修理費 ③ 薪資工作損失 ④ 看護費 ⑤ 額外支出（代步費、殯葬費、法定扶養費）。</li>
+            <li><b>非財產損害</b>：⑥ <span class="hl">精神撫慰金</span>（依傷勢、雙方身分與過失比例酌定）。</li>
+          </ul>
+        </div>
+        <div class="info-card" style="border-color:rgba(239,68,68,0.55);">
+          <h4>🚨 和解／調解「3 大防坑紅線」 <span class="date-chip">簽名前必看</span></h4>
+          <ul>
+            <li><b>1. 私下和解沒找保險公司</b>：若有保第三人責任險，和解時<span class="hl-red">理賠員一定要在場或先同意</span>，否則依保險法第 93 條保險公司<span class="hl-red">可不認帳</span>！</li>
+            <li><b>2. 和解書漏寫關鍵字</b>：務必 1 式 3 份，明確寫清「<span class="hl-red">是否包含強制險理賠金</span>」、「<span class="hl-red">是否拋棄民、刑事追訴權</span>」與付款方式期限。</li>
+            <li><b>3. 調解委員會的威力</b>：經區公所調解成立並送法院核定，<span class="hl-red">效力等同確定判決</span>——事後民刑事都不能反悔再告，對方不付錢可直接強制執行！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- s5-1：壓軸 5 題搶答 -->
+    <div class="sub-panel" id="s5-1">
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <span class="quiz-progress" id="quizProgress">第 1 / 5 題</span>
+          <span class="quiz-score" id="quizScore">目前答對：0 題</span>
+        </div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-exp" id="quizExp"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="ghost-btn" onclick="restartQuiz()">🔄 重新測驗</button>
+          <button class="cta-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">下一題 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>📚 道安講習 UNIT 03《肇事預防與處理》｜2026 最新法規更新版（含 2026/07 強制險 300 萬＆2026/11 大法庭見解）</div>
+  <div class="foot-nav">
+    <button class="ghost-btn" onclick="prevStep()">← 上一關</button>
+    <button class="ghost-btn" onclick="nextStep()">下一關 →</button>
+  </div>
+</footer>
+
+<script>
+  // ===== 導覽與計時器（40 分鐘） =====
+  let currentStep = 0;
+  function goStep(idx) {
+    currentStep = Math.max(0, Math.min(4, idx));
+    document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === currentStep));
+    document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === currentStep));
+  }
+  function nextStep() { if (currentStep < 4) goStep(currentStep + 1); }
+  function prevStep() { if (currentStep > 0) goStep(currentStep - 1); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  let timeLeft = 40 * 60, timerId = null;
+  function renderTimer() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    const el = document.getElementById('timerDisplay');
+    el.textContent = `${m}:${s}`;
+    el.style.color = timeLeft <= 300 ? '#ef4444' : '#f59e0b';
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('timerToggle');
+    if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = '繼續'; }
+    else {
+      timerId = setInterval(() => {
+        if (timeLeft > 0) { timeLeft--; renderTimer(); }
+        else { clearInterval(timerId); timerId = null; btn.textContent = '時間到'; }
+      }, 1000);
+      btn.textContent = '暫停';
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerId); timerId = null; timeLeft = 40 * 60;
+    document.getElementById('timerToggle').textContent = '開始';
+    renderTimer();
+  }
+
+  function selectSub(prefix, idx, btn) {
+    btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll(`[id^="${prefix}-"]`).forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  // ===== STEP 1：4 大隱形盲點（每頁 2 張大卡） =====
+  const FLIP_CARDS = [
+    {
+      badge: "路段盲點 1",
+      title: "路旁起駛未注意（突然切出車道）",
+      risk: "路邊剛買完東西直接打方向盤衝出來，後方直行機車根本來不及煞車！",
+      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="0" y="30" width="320" height="80" fill="#1e293b"/><line x1="0" y1="70" x2="320" y2="70" stroke="#94a3b8" stroke-width="2" stroke-dasharray="14 10"/><rect x="40" y="84" width="76" height="30" rx="8" fill="#f59e0b" transform="rotate(-18 78 99)"/><text x="78" y="103" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">剛起駛車</text><path d="M112 85 Q148 56 196 52" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"/><rect x="200" y="40" width="64" height="24" rx="6" fill="#38bdf8"/><text x="232" y="56" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">後方直行</text></svg>`,
+      tipTitle: "✅ 起駛三步驟保命口訣",
+      detail: "• 路邊起駛車<span class='hl-red'>路權最低</span>，必須禮讓行進中車輛！<br/>• 務必「<b>先打方向燈 → 看照後鏡 → 轉頭看死角</b>」，確認沒來車再緩慢切入。<br/>• 記住：2026 路考起駛沒擺頭查死角直接扣 32 分出局！"
+    },
+    {
+      badge: "路段盲點 2",
+      title: "違規迴車＆跨雙黃線逆向超車",
+      risk: "看到對面沒車就偷跨雙黃線迴轉，或嫌前面排隊太慢逆向超車，對撞最致命！",
+      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="0" y="24" width="320" height="92" fill="#1e293b"/><line x1="0" y1="67" x2="320" y2="67" stroke="#facc15" stroke-width="3"/><line x1="0" y1="73" x2="320" y2="73" stroke="#facc15" stroke-width="3"/><path d="M90 96 C90 42 155 42 155 96" fill="none" stroke="#ef4444" stroke-width="5"/><polygon points="155,102 146,88 164,88" fill="#ef4444"/><circle cx="122" cy="70" r="20" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="3"/><text x="122" y="75" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">禁止</text></svg>`,
+      tipTitle: "✅ 雙黃線就是「隱形分隔牆」",
+      detail: "• 彎道、陡坡、狹橋、隧道、雙黃線（分向限制線）、前車連貫 2 輛以上，<span class='hl-red'>全面禁止迴轉與逆向超車</span>。<br/>• 要迴轉請找<b>分隔島缺口或虛線處</b>，先打燈再擺頭確認。<br/>• 左轉時切勿提早切進對向車道「搶切西瓜」！"
+    },
+    {
+      badge: "路口盲點 3",
+      title: "搶黃燈、紅燈右轉＆騎上人行道",
+      risk: "黃燈催油門搶過、嫌塞車偷騎人行道或紅燈偷右轉，常和綠燈剛起步的車側撞！",
+      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="44" y="22" width="46" height="96" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="3"/><circle cx="67" cy="45" r="11" fill="#ef4444"/><circle cx="67" cy="70" r="11" fill="#f59e0b"><animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="67" cy="95" r="11" fill="#334155"/><text x="195" y="64" text-anchor="middle" fill="#fde047" font-size="18" font-weight="900">黃燈＝警告準備停！</text><text x="195" y="92" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="800">不是催油門加速燈！</text></svg>`,
+      tipTitle: "✅ 路口防撞 3 不原則",
+      detail: "• <b>不搶黃燈</b>：黃燈是警告即將紅燈，距離足夠應減速停下（勿驟然急煞）。<br/>• <b>不紅燈右轉</b>：1 年內闖紅燈／紅燈右轉累計 <span class='hl-red'>3 次</span>，強制自費回訓 3 小時！<br/>• <b>不騎人行道</b>：塞車偷騎人行道最容易撞傷剛走出騎樓的行人。"
+    },
+    {
+      badge: "路口盲點 4（前課補漏！）",
+      title: "對向一左轉、一右轉，誰要讓誰？",
+      risk: "對向兩台車同時轉進同一條馬路，右轉車總覺得「我順向比較大」而硬搶！",
+      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="110" y="0" width="100" height="140" fill="#1e293b"/><rect x="0" y="45" width="320" height="50" fill="#1e293b"/><path d="M135 20 Q135 70 230 70" fill="none" stroke="#22c55e" stroke-width="5"/><path d="M185 120 Q185 70 230 70" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="7 5"/><text x="58" y="34" fill="#86efac" font-size="13" font-weight="900">左轉車先走</text><text x="242" y="120" fill="#fca5a5" font-size="13" font-weight="900">右轉車要讓</text></svg>`,
+      tipTitle: "✅ 看轉進去是「幾線道」（道安規則第 102 條）",
+      detail: "• <b>進入同一車道（單線道）</b>：<span class='hl-red'>右轉車應讓左轉車先行</span>（因左轉車橫越對向車道時間長、風險高，應先讓它清空路口）。<br/>• <b>進入 2 個以上車道</b>：右轉進外側車道、左轉進內側車道，各行其道不搶道！"
+    }
+  ];
+  let flipPage = 0;
+  function renderFlipCards() {
+    document.getElementById('fgBtn0').classList.toggle('active', flipPage === 0);
+    document.getElementById('fgBtn1').classList.toggle('active', flipPage === 1);
+    const slice = FLIP_CARDS.slice(flipPage * 2, flipPage * 2 + 2);
+    document.getElementById('flipGrid').innerHTML = slice.map(c => `
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div><span class="card-badge">${c.badge}</span><div class="card-title">${c.title}</div></div>
+            <div class="card-illus">${c.svg}</div>
+            <div class="old-box">⚠️ ${c.risk}</div>
+            <div class="tap-hint">👆 點擊翻牌看預防口訣</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div><span class="card-badge">🛡️ 防禦預防正解</span><div class="new-val">${c.tipTitle}</div></div>
+            <div class="new-detail">${c.detail}</div>
+            <div style="font-size:0.86rem; color:#86efac; border-top:1px dashed rgba(255,255,255,0.2); padding-top:8px;">點擊卡片可翻回正面</div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  function setFlipPage(p) { flipPage = p; renderFlipCards(); }
+  function flipAll(open) { document.querySelectorAll('.flip-card').forEach(c => c.classList.toggle('flipped', open)); }
+  renderFlipCards();
+
+  // ===== STEP 2：肇事逃逸 3 大爭議 =====
+  const SCENES = [
+    {
+      title: "爭議一：對方闖紅燈撞上來，我完全沒錯，直接開走算肇逃嗎？",
+      q: "「明明是對方自己違規撞我、害他自己摔車受傷，我趕著上班就開走了，反正我沒錯，應該不算肇事逃逸吧？」",
+      stampMain: "照樣成立肇事逃逸罪！",
+      stampSub: "公訴罪・和解也無法撤告",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="0" y="150" width="380" height="90" fill="#1e293b"/><line x1="0" y1="195" x2="380" y2="195" stroke="#f59e0b" stroke-width="3" stroke-dasharray="18 12"/><rect x="220" y="110" width="110" height="38" rx="10" fill="#38bdf8"/><circle cx="246" cy="150" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><circle cx="304" cy="150" r="13" fill="#0f172a" stroke="#cbd5e1" stroke-width="4"/><text x="275" y="134" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">沒錯卻開走</text><circle cx="90" cy="152" r="18" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="3"/><text x="90" y="157" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="900">傷者倒地</text></svg>`,
+      res: `<ul>
+        <li>⚖️ <strong>刑法第 185-4 條</strong>：致人傷害逃逸處 <strong>6 月～5 年徒刑</strong>；致死或重傷處 <strong>1 年～7 年徒刑</strong>！</li>
+        <li>🚨 <strong>無過失仍成立犯罪</strong>：就算車禍你完全沒錯，跑掉一樣算肇逃（法律僅規定「得減輕或免除其刑」，不是直接無罪！）。</li>
+        <li>🚫 <strong>非告訴乃論（公訴罪）</strong>：事後賠錢和解也<strong>無法撤告</strong>，檢察官照樣依法偵辦！</li>
+      </ul>`
+    },
+    {
+      title: "爭議二：A3 輕微擦撞沒人受傷，留張紙條寫電話就走人行嗎？",
+      q: "「倒車不小心擦到路邊停著的車，車上沒人、也沒人受傷，我很有誠意留張紙條寫我電話夾在雨刷上就開走，應該沒事吧？」",
+      stampMain: "一樣算肇事逃逸！",
+      stampSub: "罰 1~3 千＋吊扣駕照 1~3 月＋講習",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="45" y="95" width="140" height="58" rx="12" fill="#64748b"/><text x="115" y="128" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">路邊被擦撞車輛</text><rect x="215" y="62" width="125" height="96" rx="8" fill="#fef08a" stroke="#f59e0b" stroke-width="3"/><text x="277" y="96" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">不好意思刮到</text><text x="277" y="122" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">0912-XXX-XXX</text><text x="277" y="146" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="900">❌ 沒報警不算數！</text></svg>`,
+      res: `<ul>
+        <li>🚨 <strong>道交條例第 62 條</strong>：無人受傷但沒依規定報警處置就逃逸，處 <strong>1,000～3,000 元罰鍰</strong>，並<strong>吊扣駕照 1～3 個月＋強制道安講習</strong>！</li>
+        <li>✅ <strong>正確自保做法</strong>：就算對方不在車上，也一定要<strong>原地打 110 報警留紀錄</strong>，千萬別只留紙條就走（紙條吹走或對方報肇逃就百口莫辯！）。</li>
+      </ul>`
+    },
+    {
+      title: "爭議三：因為視線死角真的「完全沒察覺擦撞」，會被吊照嗎？",
+      q: "「我是開大車或側邊輕微擦過，真的完全沒感覺、不知道有撞到人，收到監理站吊銷駕照處分怎麼辦？」",
+      stampMain: "2026/11 大法庭新見解！",
+      stampSub: "行政吊照限「故意」・但仍須查刑責",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="40" y="40" width="300" height="160" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><text x="190" y="84" text-anchor="middle" fill="#38bdf8" font-size="17" font-weight="900">最高行政法院大法庭</text><text x="190" y="114" text-anchor="middle" fill="#fde047" font-size="19" font-weight="900">115 年度大字第 2 號裁定</text><text x="190" y="150" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">行政吊照須以「故意逃逸」為要件</text><text x="190" y="176" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">※ 不拘束刑法 185-4 刑事法院認定！</text></svg>`,
+      res: `<ul>
+        <li>⚖️ <strong>2026/11 最新大法庭裁定</strong>：道交條例第 62 條吊銷駕照限於<strong>「故意」逃逸</strong>，若客觀證實真的不知發生擦撞，監理機關不得吊照。</li>
+        <li>⚠️ <strong>但刑責分開算</strong>：檢察官與刑事法官仍會看行車記錄器、撞擊聲與煞車反應嚴格認定。若故意肇逃致傷吊銷駕照<strong>禁考 3 年</strong>（且重考須上駕訓班）；致重傷死亡<strong>終身禁考</strong>！</li>
+      </ul>`
+    }
+  ];
+  function selectScene(idx) {
+    document.querySelectorAll('.scene-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    const sc = SCENES[idx];
+    document.getElementById('sceneTitle').textContent = sc.title;
+    document.getElementById('sceneQuestion').textContent = sc.q;
+    document.getElementById('sceneCanvas').innerHTML = `${sc.svg}<div class="html-stamp" id="sceneStamp"><div class="st-main">${sc.stampMain}</div><div class="st-sub">${sc.stampSub}</div></div>`;
+    const r = document.getElementById('sceneResult');
+    r.innerHTML = sc.res;
+    r.classList.remove('show');
+    document.getElementById('revealBtn').textContent = '⚖️ 揭曉法律判決結果！';
+  }
+  function revealScene() {
+    document.getElementById('sceneResult').classList.add('show');
+    document.getElementById('sceneStamp')?.classList.add('show');
+    document.getElementById('revealBtn').textContent = '✅ 已揭曉（可切換其他爭議）';
+  }
+  selectScene(0);
+
+  // ===== STEP 3：放撥拍移等 互動排序 =====
+  const ORDER_STEPS = [
+    { seq: 1, word: "放", desc: "開雙黃燈、於車後適當距離放置故障三角牌" },
+    { seq: 2, word: "撥", desc: "撥打 110 報警、有人受傷撥 119 救護並通知保險" },
+    { seq: 3, word: "拍", desc: "拍遠景標線、近景撞點、車牌與四輪定位（或劃線）" },
+    { seq: 4, word: "移", desc: "A3 無人傷亡且車能開，拍完速移至路旁安全處" },
+    { seq: 5, word: "等", desc: "退至安全處所平靜等候警方到場處理做筆錄" }
+  ];
+  let nextSeq = 1;
+  let shuffledSteps = [ORDER_STEPS[2], ORDER_STEPS[0], ORDER_STEPS[4], ORDER_STEPS[1], ORDER_STEPS[3]];
+  function renderOrder() {
+    const grid = document.getElementById('orderGrid');
+    grid.innerHTML = shuffledSteps.map((st, idx) => {
+      const done = st.seq < nextSeq;
+      return `
+        <div class="step-card ${done ? 'done' : ''}" id="ord-${idx}" onclick="pickOrder(${st.seq}, ${idx})">
+          <div class="step-num">${done ? st.seq : '?'}</div>
+          <div class="step-word">${st.word}</div>
+          <div class="step-desc">${st.desc}</div>
+        </div>`;
+    }).join('');
+    const hint = document.getElementById('orderHint');
+    if (nextSeq > 5) hint.innerHTML = '🎉 恭喜全對！正確口訣就是「<span style="color:#86efac;">1放 → 2撥 → 3拍 → 4移 → 5等</span>」！';
+    else hint.textContent = `👆 請全場喊出正確順序，由講師依序點擊下方卡片（目前要點：第 ${nextSeq} 步）！`;
+  }
+  function pickOrder(seq, idx) {
+    if (seq < nextSeq) return;
+    if (seq === nextSeq) { nextSeq++; renderOrder(); }
+    else {
+      const el = document.getElementById(`ord-${idx}`);
+      el.classList.remove('wrong');
+      void el.offsetWidth;
+      el.classList.add('wrong');
+    }
+  }
+  function resetOrder() {
+    nextSeq = 1;
+    shuffledSteps = [...ORDER_STEPS].sort(() => Math.random() - 0.5);
+    renderOrder();
+  }
+  renderOrder();
+
+  // ===== STEP 4：事故後黃金時間軸 =====
+  const TIMELINE_DATA = [
+    { time: "事發當下", lbl: "報案＆登記聯單", title: "1️⃣ 事故當下：一定要拿到「道路交通事故當事人登記聯單」", body: "務必報警處理並保留「登記聯單」（上有事故編號、雙方資料），這是後續申請現場圖、初判表與保險理賠的唯一憑證！" },
+    { time: "5 日內", lbl: "通知保險公司", title: "2️⃣ 事故發生起 5 日內：向保險公司申請出險備案", body: "帶著強制保險證、行照、駕照、印章向所屬保險公司辦理理賠手續（或先打保卡上免付費電話備案），千萬別私下和解才通知！" },
+    { time: "7 日後", lbl: "現場圖＆照片", title: "3️⃣ 事故滿 7 日後：線上免費申請「現場圖」與「現場照片」", body: "免跑警局！上內政部警政署「道路交通事故資料申請系統」（<code>tm2.npa.gov.tw/NM105-505ClientRWD2/TM02A01Q_01.jsp</code>），支援<b>健保卡＋手機門號</b>線上驗證，檔案產出後 7 日內下載！" },
+    { time: "30 日後", lbl: "申請初判表", title: "4️⃣ 事故滿 30 日後：申請「初步分析研判表（初判表）」", body: "一樣在警政署官網免費申請！初判表會列出警方初步研判雙方可能違規事實，作為後續區公所調解與保險理賠的重要依據。" },
+    { time: "6 個月內", lbl: "鑑定＆刑事提告", title: "5️⃣ 6 個月內兩件大事：① 申請車禍鑑定 ② 刑事過失傷害提告", body: "• <b>不服初判表</b>：6 個月內自費 <span class='hl-red'>3,000 元</span>向「車輛行車事故鑑定委員會」申請鑑定（會通知當事人到會說明）；不服鑑定可於收到翌日起 <span class='hl-red'>30 日內</span>自費 <span class='hl-red'>2,000 元</span>申請覆議（限 1 次）。<br/>• <b>有人受傷談不攏</b>：過失傷害為告訴乃論，務必於事發 <span class='hl-red'>6 個月內</span>提告，逾期即喪失權利！" },
+    { time: "2 年內", lbl: "民事求償時效", title: "6️⃣ 2 年內：民事侵權損害賠償請求權（民法第 197 條）", body: "車損、醫療費、工作損失、精神撫慰金等民事求償，自知有損害及賠償義務人起 <span class='hl-red'>2 年內</span>必須起訴或完成調解（最長自事故起 10 年），切勿一拖再拖放到過期！" }
+  ];
+  function selectTl(idx) {
+    document.querySelectorAll('.tl-node').forEach((n, i) => n.classList.toggle('active', i === idx));
+    const t = TIMELINE_DATA[idx];
+    document.getElementById('tlDetail').innerHTML = `<h3>${t.title}</h3><p>${t.body}</p>`;
+  }
+  document.getElementById('tlBar').innerHTML = TIMELINE_DATA.map((t, i) => `
+    <div class="tl-node ${i===0?'active':''}" onclick="selectTl(${i})">
+      <div class="tl-time">${t.time}</div>
+      <div class="tl-lbl">${t.lbl}</div>
+    </div>`).join('');
+  selectTl(0);
+
+  // ===== STEP 4：互動車險理賠配對器 =====
+  const COV_TARGETS = [
+    { icon: "🧑", name: "我方駕駛" },
+    { icon: "👥", name: "我方乘客" },
+    { icon: "🚗", name: "我方車輛" },
+    { icon: "🚶", name: "對方人／行人" },
+    { icon: "🚙", name: "對方車／財物" }
+  ];
+  const INS_TYPES = [
+    { name: "強制汽車責任險", cov: [0,1,0,1,0], note: "⚠️ 看清楚！強制險「只賠人、不賠車」，也不賠我方駕駛自摔／自撞！撞到進口超跑一毛都不賠！" },
+    { name: "駕駛人傷害險", cov: [1,0,0,0,0], note: "✅ 專門補強制險的洞：保障「我方駕駛」自己受傷或自撞事故。" },
+    { name: "乘客責任險", cov: [0,1,0,0,0], note: "✅ 當我方有肇責時，加碼理賠「我方車上乘客」超過強制險的傷亡賠償。" },
+    { name: "第三人責任險（體傷＋財損）", cov: [0,0,0,1,1], note: "✅ 上路最必備！同時賠「對方人（超過強制險部分）」＋「對方車與財物損失」！" },
+    { name: "超額責任險", cov: [0,0,0,1,1], note: "🔥 俗稱超跑險！當第三人責任險保額不夠賠（例如撞名車或重傷高賠償）時，立刻啟動補上！" },
+    { name: "車體險／竊盜險", cov: [0,0,1,0,0], note: "✅ 專門理賠「我方自己的車輛」修理費或失竊損失。" }
+  ];
+  function selectIns(idx) {
+    document.querySelectorAll('.ins-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    const ins = INS_TYPES[idx];
+    document.getElementById('covGrid').innerHTML = COV_TARGETS.map((t, i) => `
+      <div class="cov-box ${ins.cov[i] ? 'lit' : ''}">
+        <div class="cov-icon">${t.icon}</div>
+        <div class="cov-name">${t.name}</div>
+        <div class="cov-tag">${ins.cov[i] ? '✅ 有理賠' : '❌ 不理賠'}</div>
+      </div>`).join('');
+    document.getElementById('insNote').textContent = ins.note;
+  }
+  document.getElementById('insPicker').innerHTML = INS_TYPES.map((ins, i) =>
+    `<button class="ins-btn ${i===0?'active':''}" onclick="selectIns(${i})">${ins.name}</button>`
+  ).join('');
+  selectIns(0);
+
+  // ===== STEP 5：壓軸 5 題快問快答 =====
+  const QUIZ_DATA = [
+    {
+      q: "1. 2026 年 7 月 1 日強制險新制上路後，車禍死亡與第一級失能的給付金額已調高至多少？",
+      opts: ["A. 維持 200 萬元", "B. 調高至 300 萬元（含醫療最高 320 萬）", "C. 調高至 500 萬元", "D. 只有新買的保單才適用"],
+      ans: 1,
+      exp: "正解：B！2026/07/01 起保費不漲，死亡與第 1 級失能全面調高至 <b>300 萬元</b>（含醫療 20 萬最高 <b>320 萬元</b>），而且以<b>事故發生日</b>為準，舊保單自動升級！"
+    },
+    {
+      q: "2. 發生車禍撞到對方車子（對方沒受傷），如果你只有保「強制汽車責任險」，強制險會賠對方的修車費嗎？",
+      opts: ["A. 會，全額理賠", "B. 會，最多賠 20 萬", "C. 完全不會！強制險只賠人、不賠車", "D. 要看警方初判表"],
+      ans: 2,
+      exp: "正解：C！強制險只保障「<b>傷亡（人）</b>」，<b>完全不賠財損（車）</b>！想防撞到名車破產，一定要加保「<b>第三人責任險＋超額責任險</b>」！"
+    },
+    {
+      q: "3. 對方闖紅燈撞上我害他自己受傷，我完全沒有過失就直接開走，這樣算肇事逃逸嗎？",
+      opts: ["A. 算！刑法 185-4 條照樣成立（公訴罪）", "B. 不算，因為我沒有過失", "C. 只要事後賠錢和解就沒罪", "D. 只有撞死人才算"],
+      ans: 0,
+      exp: "正解：A！刑法第 185-4 條規定，縱使駕駛人無過失，發生致人死傷事故後逃逸仍成立<b>公訴罪</b>（僅得減輕或免除其刑），且和解也無法撤告！一定要留在現場報警！"
+    },
+    {
+      q: "4. 在國道高速公路發生車禍，故障三角警告牌應放在車後多遠處，且人員應待在哪裡？",
+      opts: ["A. 車後 10 公尺、人坐車內等", "B. 車後 30 公尺、人站車尾指揮", "C. 車後 100 公尺以上、全員退到護欄外安全處", "D. 不用放牌子，開雙黃燈就好"],
+      ans: 2,
+      exp: "正解：C！國道二次事故致死率極高，務必面向來車在車後 <b>100 公尺以上</b>放三角牌，並讓車上所有人立刻撤離到<b>護欄外安全處</b>！"
+    },
+    {
+      q: "5. 自己有保第三人責任險，車禍後私下跟對方簽和解書賠 10 萬元，完全沒通知保險公司，事後保險公司一定要賠嗎？",
+      opts: ["A. 一定要，只要有簽和解書就好", "B. 不一定！依保險法第 93 條，理賠員未參與和解，保險公司可不認帳", "C. 只要對方同意就一定賠", "D. 只有超過 50 萬才要通知"],
+      ans: 1,
+      exp: "正解：B！依<b>保險法第 93 條</b>，和解時務必請<b>保險公司理賠人員到場或事前同意</b>，且和解書（1 式 3 份）須寫明<b>是否包含強制險</b>與<b>拋棄民刑事追訴權</b>！"
+    }
+  ];
+  let qIdx = 0, qScore = 0;
+  function renderQuiz() {
+    const item = QUIZ_DATA[qIdx];
+    document.getElementById('quizProgress').textContent = `第 ${qIdx + 1} / ${QUIZ_DATA.length} 題`;
+    document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    document.getElementById('quizQ').textContent = item.q;
+    const optsEl = document.getElementById('quizOpts');
+    optsEl.innerHTML = '';
+    item.opts.forEach((txt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = txt;
+      btn.onclick = () => checkAnswer(i, btn);
+      optsEl.appendChild(btn);
+    });
+    const exp = document.getElementById('quizExp');
+    exp.classList.remove('show');
+    document.getElementById('nextQBtn').style.display = 'none';
+  }
+  function checkAnswer(chosen, btn) {
+    const item = QUIZ_DATA[qIdx];
+    document.querySelectorAll('.opt-btn').forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+    });
+    if (chosen === item.ans) {
+      qScore++;
+      document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    } else btn.classList.add('wrong');
+    const exp = document.getElementById('quizExp');
+    exp.innerHTML = item.exp;
+    exp.classList.add('show');
+    const nextBtn = document.getElementById('nextQBtn');
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = qIdx < QUIZ_DATA.length - 1 ? '下一題 →' : '🎉 查看結語';
+  }
+  function nextQuestion() {
+    if (qIdx < QUIZ_DATA.length - 1) { qIdx++; renderQuiz(); }
+    else {
+      document.getElementById('quizQ').textContent = `🎉 恭喜完成 40 分鐘《肇事預防與處理》特訓！（答對 ${qScore} / ${QUIZ_DATA.length} 題）`;
+      document.getElementById('quizOpts').innerHTML = `
+        <div class="info-card" style="grid-column:1/-1; border-color:#22c55e;">
+          <h4 style="color:#86efac;">📌 請把手上的《A4 車禍自保急救卡》放進手套箱／車廂！</h4>
+          <ul>
+            <li><b>現場保命</b>：放・撥・拍・移・等，國道退護欄外＋100m 三角牌，絕不肇逃！</li>
+            <li><b>時間不漏</b>：當下聯單 → 5 日保險 → 7 日現場圖 → 30 日初判表 → 6 月鑑定／提告 → 2 年民事。</li>
+            <li><b>理賠防坑</b>：2026 強制險已升 300 萬（只賠人不賠車），和解一定要讓理賠員在場！</li>
+          </ul>
+        </div>`;
+      document.getElementById('quizExp').classList.remove('show');
+      document.getElementById('nextQBtn').style.display = 'none';
+    }
+  }
+  function restartQuiz() { qIdx = 0; qScore = 0; renderQuiz(); }
+  renderQuiz();
+</script>
+</body>
+</html>

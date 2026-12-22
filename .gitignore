@@ -1,0 +1,6 @@
+# 不推送原始大型簡報檔與暫存檔
+*.pptx
+*.ppt
+~$*
+.DS_Store
+Thumbs.db

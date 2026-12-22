@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>肇事預防與處理｜車禍自保急救卡（A4 單頁列印版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 螢幕工具列（列印時隱藏） */
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar span { font-size: 0.9rem; color: #cbd5e1; }
+  .print-btn {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #dc2626; }
+
+  /* A4 單頁容器 */
+  .sheet {
+    width: 210mm;
+    min-height: 281mm;
+    background: #ffffff;
+    padding: 8mm 9.5mm;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+  }
+
+  /* 頁首 */
+  .top-banner {
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #ef4444;
+  }
+  .top-banner h1 { font-size: 16pt; font-weight: 900; letter-spacing: 0.5px; }
+  .top-banner p { font-size: 8.5pt; color: #cbd5e1; margin-top: 2px; }
+  .top-tag {
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 8.8pt;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+
+  /* 緊急專線橫條 */
+  .hotline-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+  .hotline-item {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    border-radius: 7px;
+    padding: 4px 6px;
+    text-align: center;
+  }
+  .hotline-item .num {
+    font-size: 11.5pt;
+    font-weight: 900;
+    color: #dc2626;
+    line-height: 1.1;
+  }
+  .hotline-item .lbl {
+    font-size: 7.4pt;
+    color: #334155;
+    font-weight: 800;
+    margin-top: 1px;
+  }
+
+  /* 區塊外框 */
+  .sec-box {
+    border: 1.4px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6.5px 9.5px;
+  }
+  .sec-box.danger-box {
+    border-color: #f87171;
+    background: #fffafa;
+  }
+  .sec-title {
+    font-size: 10.2pt;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.2px solid #e2e8f0;
+    padding-bottom: 3px;
+  }
+  .sec-title .sec-hint {
+    font-size: 7.8pt;
+    color: #475569;
+    font-weight: 700;
+  }
+  .red { color: #dc2626; font-weight: 900; }
+  .blue { color: #1d4ed8; font-weight: 800; }
+  .amber { color: #b45309; font-weight: 900; }
+
+  /* 5 步驟橫排 */
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .sop-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 6px;
+  }
+  .sop-card .step-hd {
+    font-size: 9.2pt;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .sop-card .step-hd span {
+    display: inline-block;
+    background: #0f172a;
+    color: #fbbf24;
+    border-radius: 4px;
+    padding: 0 4px;
+    margin-right: 3px;
+    font-size: 8.2pt;
+  }
+  .sop-card p {
+    font-size: 7.7pt;
+    line-height: 1.35;
+    color: #334155;
+  }
+
+  .sub-strip {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4.5px 8px;
+    font-size: 7.9pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  /* 雙欄排版 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  .bullet-list li::before {
+    content: "▪ ";
+    color: #dc2626;
+    font-weight: 900;
+  }
+
+  /* 時間軸表格 */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.9pt;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 6px;
+    text-align: left;
+    line-height: 1.32;
+  }
+  .mini-table th {
+    background: #f1f5f9;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .mini-table .time-col {
+    width: 17%;
+    font-weight: 900;
+    color: #b45309;
+    white-space: nowrap;
+  }
+
+  /* 強制險數字橫條 */
+  .ins-banner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .ins-stat {
+    background: #eff6ff;
+    border: 1.2px solid #93c5fd;
+    border-radius: 6px;
+    padding: 4px 7px;
+    text-align: center;
+  }
+  .ins-stat .big {
+    font-size: 10.5pt;
+    font-weight: 900;
+    color: #1d4ed8;
+  }
+  .ins-stat .sm {
+    font-size: 7.4pt;
+    color: #334155;
+    font-weight: 700;
+  }
+
+  /* 頁尾 */
+  .footer-note {
+    margin-top: auto;
+    border-top: 1.2px dashed #94a3b8;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.4pt;
+    color: #475569;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .toolbar { display: none; }
+    .sheet {
+      width: 100%;
+      min-height: auto;
+      padding: 0;
+      box-shadow: none;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>📄 本卡專為 <strong>A4 單頁列印</strong> 設計，建議對折放進汽車手套箱或機車置物箱隨車自保。</span>
+  <button class="print-btn" onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+</div>
+
+<div class="sheet">
+  <!-- 頁首 -->
+  <div class="top-banner">
+    <div>
+      <h1>🚨 車禍自保急救卡｜肇事預防與處理（2026 最新版）</h1>
+      <p>道路交通安全講習 UNIT 03 學員隨車口袋講義｜建議對折放進手套箱／機車車廂</p>
+    </div>
+    <div class="top-tag">折疊放車上<br>關鍵時刻救自己</div>
+  </div>
+
+  <!-- 緊急聯絡專線 -->
+  <div class="hotline-bar">
+    <div class="hotline-item"><div class="num">110</div><div class="lbl">報警備案（一定要報）</div></div>
+    <div class="hotline-item"><div class="num">119</div><div class="lbl">人員受傷叫救護車</div></div>
+    <div class="hotline-item"><div class="num">112</div><div class="lbl">山區無訊號緊急救難</div></div>
+    <div class="hotline-item"><div class="num">1968</div><div class="lbl">國道／快速道路救援</div></div>
+    <div class="hotline-item"><div class="num">0800-565678</div><div class="lbl">特補基金（逃逸/未保）</div></div>
+  </div>
+
+  <!-- 區塊 1：現場處理 5 步驟 + 國道保命 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>一、車禍現場「放・撥・拍・移・等」5 步驟與國道保命鐵律</span>
+      <span class="sec-hint">先保命再拍證據，沒人傷才移車</span>
+    </div>
+    <div class="sop-grid">
+      <div class="sop-card">
+        <div class="step-hd"><span>1</span>放警告牌</div>
+        <p>開雙黃燈，車後放三角牌：<br>市區 <b>30~50m</b><br>快速道路 <b>80m</b><br><span class="red">國道 100m 以上</span></p>
+      </div>
+      <div class="sop-card">
+        <div class="step-hd"><span>2</span>撥打報案</div>
+        <p>傷人先打 <span class="red">119</span>，再打 <span class="red">110</span> 報警並通知保險公司。講清楚路口、門牌或國道里程數。</p>
+      </div>
+      <div class="sop-card">
+        <div class="step-hd"><span>3</span>拍照定位</div>
+        <p>由遠到近拍<b>全景（含標線號誌）→ 車損碰撞點 → 輪胎煞車痕 → 雙方車牌</b>；勿忘備份行車紀錄器。</p>
+      </div>
+      <div class="sop-card">
+        <div class="step-hd"><span>4</span>安全移車</div>
+        <p><span class="red">無人傷亡（A3）</span>拍完照、標記四輪位置即可移到路邊；<span class="red">有人受傷（A1/A2）嚴禁任意移車</span>！</p>
+      </div>
+      <div class="sop-card">
+        <div class="step-hd"><span>5</span>等警到場</div>
+        <p>留在安全處等警察做筆錄，核對現場圖無誤再簽名，務必領取<span class="blue">「交通事故當事人登記聯單」</span>。</p>
+      </div>
+    </div>
+    <div class="sub-strip">
+      <b>🛣️ 國道／快速道路防二次追撞：</b>車還能動就立刻滑到路肩；下車務必<b>面向來車</b>行走，所有人員立刻撤離至<span class="red">護欄外安全處</span>（切勿在車道上爭執理論或蹲車尾拿東西）！｜<b>🛵 機車倒地漏油：</b>先關電門、遠離菸火，用<span class="blue">沙土／木屑</span>覆蓋，切勿用水沖洗。
+    </div>
+  </div>
+
+  <!-- 區塊 2：肇事逃逸紅線 + 預防盲點 -->
+  <div class="two-col">
+    <div class="sec-box danger-box">
+      <div class="sec-title">
+        <span>二、絕對別踩！肇事逃逸紅線</span>
+        <span class="sec-hint">刑法 §185-4 屬公訴罪</span>
+      </div>
+      <ul class="bullet-list">
+        <li><b>傷人逃逸＝重罪：</b>致傷判 <span class="red">6 個月～5 年</span>；致死或重傷判 <span class="red">1～7 年</span>，且為<b>非告訴乃論（公訴罪）</b>，事後和解也撤不了案！</li>
+        <li><b>沒過失也算逃逸：</b>就算對方全責，沒留下協助救護與確認身分就離開，仍構成犯罪（僅能減輕或免除其刑）。</li>
+        <li><b>沒人傷只留紙條＝仍罰：</b>擦撞路邊停車只留聯絡紙條沒報警，依道交條例 §62 罰 1,000～3,000 元＋<span class="red">吊扣駕照 1～3 個月</span>。</li>
+        <li><b>2026/11 最高行政法院大法庭（115大字第2號）：</b>行政吊銷駕照須具「故意」逃逸，但<span class="red">刑事是否起訴仍由檢察官與法院獨立認定</span>，擦撞後一律報警最保險。</li>
+      </ul>
+    </div>
+
+    <div class="sec-box">
+      <div class="sec-title">
+        <span>三、防禦駕駛 4 大致命盲點</span>
+        <span class="sec-hint">閃過最常出事的 4 種情境</span>
+      </div>
+      <ul class="bullet-list">
+        <li><b>大型車內輪差＋視野死角：</b>轉彎時後輪內偏且左右前下方全盲區，遇到大車轉彎務必<span class="red">退後 3 公尺以上</span>，絕不鑽右側。</li>
+        <li><b>無號誌／閃燈路口「減速看兩邊」：</b>閃紅停讓、閃黃減速；<span class="blue">對向轉彎（§102）</span>若要匯入<b>同一單一車道</b>，右轉車應讓左轉車；若為兩車道以上，右轉入外側、左轉入內側。</li>
+        <li><b>雨天水漂效應：</b>胎紋深度不足 <span class="red">1.6mm</span> 時高速壓過積水會失控打滑，應鬆油門、握緊方向盤、<span class="red">切忌急踩煞車</span>。</li>
+        <li><b>A 柱盲區＋疲勞分心：</b>轉彎時身體微傾擺頭看 A 柱死角；連續開車每 2 小時休息，吃感冒／過敏藥注意嗜睡標示。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 區塊 3：事故後黃金時間軸 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>四、車禍後的 6 個關鍵期限（錯過權益大縮水！）</span>
+      <span class="sec-hint">線上申請：tm2.npa.gov.tw（健保卡＋手機驗證）</span>
+    </div>
+    <table class="mini-table">
+      <thead>
+        <tr>
+          <th>時間點</th>
+          <th>必辦事項與申請管道</th>
+          <th>注意事項／費用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time-col">當下</td>
+          <td>領取<b>交通事故當事人登記聯單</b></td>
+          <td>核對對方姓名、電話、車牌與保險公司；務必保留聯單編號。</td>
+        </tr>
+        <tr>
+          <td class="time-col">5 日內</td>
+          <td>向<b>保險公司申請出險</b>（強制險＋第三人責任險）</td>
+          <td>依保單條款 5 日內通知；理賠專員會接手後續估價與和解。</td>
+        </tr>
+        <tr>
+          <td class="time-col">7 日後</td>
+          <td>申請<b>現場圖、現場照片</b>（線上或警局）</td>
+          <td>內政部警政署「交通事故資料申請系統」線上申請免費，檔案生成後 <b>7 日內下載</b>。</td>
+        </tr>
+        <tr>
+          <td class="time-col">30 日後</td>
+          <td>申請<b>道路交通事故初步分析研判表（初判表）</b></td>
+          <td>免費，看雙方可能肇責；不服初判結果才需要花錢做車禍鑑定。</td>
+        </tr>
+        <tr>
+          <td class="time-col">6 個月內</td>
+          <td><b>刑事過失傷害提告期限</b> ／ 申請<b>行車事故鑑定</b></td>
+          <td>受傷提告逾 6 個月喪失追訴權！鑑定費 <span class="red">3,000 元</span>；不服鑑定須於收文 <span class="red">30 日內</span> 申請覆議（<span class="red">2,000 元</span>，限 1 次）。</td>
+        </tr>
+        <tr>
+          <td class="time-col">2 年內</td>
+          <td><b>民事損害賠償請求權</b>（修車、醫藥、薪資、精神慰撫金）</td>
+          <td>自知悉損害及賠償義務人起算 2 年；醫療單據、請假證明、薪資扣繳憑單都要留好。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 區塊 4：2026/07/01 強制險新制 + 和解 3 大紅線 -->
+  <div class="two-col">
+    <div class="sec-box">
+      <div class="sec-title">
+        <span>五、2026/07/01 強制險大升級＋保險速查</span>
+        <span class="sec-hint">保費不漲、按「事故日」適用</span>
+      </div>
+      <div class="ins-banner">
+        <div class="ins-stat"><div class="big">300 萬</div><div class="sm">死亡／失能最高（原 200 萬）</div></div>
+        <div class="ins-stat"><div class="big">20 萬</div><div class="sm">傷害醫療（實支實付）</div></div>
+        <div class="ins-stat"><div class="big">320 萬</div><div class="sm">每人累計上限（原 220 萬）</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li><b>強制險只賠人、不賠車：</b>病房差額 1,500/日、膳食 180/日、看護 1,200/日（最高 30 日）、接送費最高 2 萬。</li>
+        <li><b>強制險不夠賠怎麼辦？</b>加保<span class="blue">「第三人責任險」</span>（賠對方車損＋超額體傷）＋<span class="blue">「超額責任險」</span>（撞到超跑／名車救命神險）。</li>
+        <li><b>對方沒保強制險／微電車無保險／肇逃：</b>向<span class="red">特別補償基金（0800-565678）</span>先領補償，基金事後向肇事者代位追討！</li>
+      </ul>
+    </div>
+
+    <div class="sec-box danger-box">
+      <div class="sec-title">
+        <span>六、和解與調解 3 大自保紅線</span>
+        <span class="sec-hint">簽錯字可能多賠好幾十萬</span>
+      </div>
+      <ul class="bullet-list">
+        <li><b>1. 絕對不要私下和解（保險法 §93）：</b>有保第三人責任險，和解時<span class="red">務必請保險公司理賠員到場或書面同意</span>，否則保險公司有權拒絕理賠！</li>
+        <li><b>2. 和解書 1 式 3 份，必寫明「是否含強制險」：</b>雙方各執 1 份、警局／保險留存 1 份；必須載明金額<span class="red">「含／不含強制險」</span>及「拋棄其餘民刑事請求權」，若已提告須簽<b>刑事撤回告訴狀</b>。</li>
+        <li><b>3. 優先找「區公所調解委員會」：</b>免費申請、有公證效力；調解成立送法院核定後，效力等同<span class="blue">法院確定判決</span>，對方反悔可直接聲請強制執行。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 頁尾 -->
+  <div class="footer-note">
+    <span>📌 資料基準：2026 年台灣最新交通法規、強制汽車責任保險給付標準（2026/07/01 生效）與實務判例</span>
+    <span>線上複習互動教材：https://ntccar01.github.io/accident-prevention-2026/</span>
+  </div>
+</div>
+
+</body>
+</html>
