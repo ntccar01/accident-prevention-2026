@@ -217,7 +217,7 @@
     align-items: stretch;
   }
   @media (max-width: 860px) { .flip-grid-2 { grid-template-columns: 1fr; } }
-  .flip-card { perspective: 1200px; height: clamp(340px, 60vh, 490px); cursor: pointer; }
+  .flip-card { perspective: 1200px; height: clamp(320px, 64vh, 520px); cursor: pointer; }
   .flip-inner {
     position: relative;
     width: 100%;
@@ -237,6 +237,20 @@
     justify-content: space-between;
     border: 2px solid var(--border);
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  }
+  .flip-face.img-face {
+    padding: 6px;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a;
+  }
+  .flip-face.img-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 16px;
   }
   .flip-front { background: linear-gradient(155deg, #1e293b, #141d2e); }
   .flip-front:hover { border-color: var(--amber); }
@@ -857,32 +871,36 @@
     {
       badge: "路段盲點 1",
       title: "路旁起駛未注意（突然切出車道）",
+      frontImage: "assets/step1_flip1_front.webp",
+      backImage: "assets/step1_flip1_back.webp",
       risk: "路邊剛買完東西直接打方向盤衝出來，後方直行機車根本來不及煞車！",
-      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="0" y="30" width="320" height="80" fill="#1e293b"/><line x1="0" y1="70" x2="320" y2="70" stroke="#94a3b8" stroke-width="2" stroke-dasharray="14 10"/><rect x="40" y="84" width="76" height="30" rx="8" fill="#f59e0b" transform="rotate(-18 78 99)"/><text x="78" y="103" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">剛起駛車</text><path d="M112 85 Q148 56 196 52" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4"/><rect x="200" y="40" width="64" height="24" rx="6" fill="#38bdf8"/><text x="232" y="56" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="900">後方直行</text></svg>`,
       tipTitle: "✅ 起駛三步驟保命口訣",
       detail: "• 路邊起駛車<span class='hl-red'>路權最低</span>，必須禮讓行進中車輛！<br/>• 務必「<b>先打方向燈 → 看照後鏡 → 轉頭看死角</b>」，確認沒來車再緩慢切入。<br/>• 記住：2026 路考起駛沒擺頭查死角直接扣 32 分出局！"
     },
     {
       badge: "路段盲點 2",
       title: "違規迴車＆跨雙黃線逆向超車",
+      frontImage: "assets/step1_flip2_front.webp",
+      backImage: "assets/step1_flip2_back.webp",
       risk: "看到對面沒車就偷跨雙黃線迴轉，或嫌前面排隊太慢逆向超車，對撞最致命！",
-      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="0" y="24" width="320" height="92" fill="#1e293b"/><line x1="0" y1="67" x2="320" y2="67" stroke="#facc15" stroke-width="3"/><line x1="0" y1="73" x2="320" y2="73" stroke="#facc15" stroke-width="3"/><path d="M90 96 C90 42 155 42 155 96" fill="none" stroke="#ef4444" stroke-width="5"/><polygon points="155,102 146,88 164,88" fill="#ef4444"/><circle cx="122" cy="70" r="20" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="3"/><text x="122" y="75" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">禁止</text></svg>`,
       tipTitle: "✅ 雙黃線就是「隱形分隔牆」",
       detail: "• 彎道、陡坡、狹橋、隧道、雙黃線（分向限制線）、前車連貫 2 輛以上，<span class='hl-red'>全面禁止迴轉與逆向超車</span>。<br/>• 要迴轉請找<b>分隔島缺口或虛線處</b>，先打燈再擺頭確認。<br/>• 左轉時切勿提早切進對向車道「搶切西瓜」！"
     },
     {
       badge: "路口盲點 3",
       title: "搶黃燈、紅燈右轉＆騎上人行道",
+      frontImage: "assets/step1_flip3_front.webp",
+      backImage: "assets/step1_flip3_back.webp",
       risk: "黃燈催油門搶過、嫌塞車偷騎人行道或紅燈偷右轉，常和綠燈剛起步的車側撞！",
-      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="44" y="22" width="46" height="96" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="3"/><circle cx="67" cy="45" r="11" fill="#ef4444"/><circle cx="67" cy="70" r="11" fill="#f59e0b"><animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="67" cy="95" r="11" fill="#334155"/><text x="195" y="64" text-anchor="middle" fill="#fde047" font-size="18" font-weight="900">黃燈＝警告準備停！</text><text x="195" y="92" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="800">不是催油門加速燈！</text></svg>`,
       tipTitle: "✅ 路口防撞 3 不原則",
-      detail: "• <b>不搶黃燈</b>：黃燈是警告即將紅燈，距離足夠應減速停下（勿驟然急煞）。<br/>• <b>不紅燈右轉</b>：1 年內闖紅燈／紅燈右轉累計 <span class='hl-red'>3 次</span>，強制自費回訓 3 小時！<br/>• <b>不騎人行道</b>：塞車偷騎人行道最容易撞傷剛走出騎樓的行人。"
+      detail: "• <b>不搶黃燈</b>：黃燈是警告即將紅燈，距離足夠應減速停下（勿驟然急煞）。<br/>• <b>不紅燈右轉</b>：1 年內闖紅燈累計 <span class='hl-red'>3 次</span>（營業大型車 2 次），強制自費回訓 3 小時！<br/>• <b>不騎人行道</b>：塞車偷騎人行道最容易撞傷剛走出騎樓的行人。"
     },
     {
       badge: "路口盲點 4（前課補漏！）",
       title: "對向一左轉、一右轉，誰要讓誰？",
+      frontImage: "assets/step1_flip4_front.webp",
+      backImage: "assets/step1_flip4_back.webp",
       risk: "對向兩台車同時轉進同一條馬路，右轉車總覺得「我順向比較大」而硬搶！",
-      svg: `<svg viewBox="0 0 320 140"><rect width="320" height="140" fill="#0f172a"/><rect x="110" y="0" width="100" height="140" fill="#1e293b"/><rect x="0" y="45" width="320" height="50" fill="#1e293b"/><path d="M135 20 Q135 70 230 70" fill="none" stroke="#22c55e" stroke-width="5"/><path d="M185 120 Q185 70 230 70" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="7 5"/><text x="58" y="34" fill="#86efac" font-size="13" font-weight="900">左轉車先走</text><text x="242" y="120" fill="#fca5a5" font-size="13" font-weight="900">右轉車要讓</text></svg>`,
       tipTitle: "✅ 看轉進去是「幾線道」（道安規則第 102 條）",
       detail: "• <b>進入同一車道（單線道）</b>：<span class='hl-red'>右轉車應讓左轉車先行</span>（因左轉車橫越對向車道時間長、風險高，應先讓它清空路口）。<br/>• <b>進入 2 個以上車道</b>：右轉進外側車道、左轉進內側車道，各行其道不搶道！"
     }
@@ -893,18 +911,13 @@
     document.getElementById('fgBtn1').classList.toggle('active', flipPage === 1);
     const slice = FLIP_CARDS.slice(flipPage * 2, flipPage * 2 + 2);
     document.getElementById('flipGrid').innerHTML = slice.map(c => `
-      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')" title="點擊翻牌">
         <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div><span class="card-badge">${c.badge}</span><div class="card-title">${c.title}</div></div>
-            <div class="card-illus">${c.svg}</div>
-            <div class="old-box">⚠️ ${c.risk}</div>
-            <div class="tap-hint">👆 點擊翻牌看預防口訣</div>
+          <div class="flip-face flip-front img-face">
+            <img src="${c.frontImage}" alt="${c.badge}：${c.title}" loading="eager" />
           </div>
-          <div class="flip-face flip-back">
-            <div><span class="card-badge">🛡️ 防禦預防正解</span><div class="new-val">${c.tipTitle}</div></div>
-            <div class="new-detail">${c.detail}</div>
-            <div style="font-size:0.86rem; color:#86efac; border-top:1px dashed rgba(255,255,255,0.2); padding-top:8px;">點擊卡片可翻回正面</div>
+          <div class="flip-face flip-back img-face">
+            <img src="${c.backImage}" alt="${c.tipTitle}" loading="eager" />
           </div>
         </div>
       </div>`).join('');
