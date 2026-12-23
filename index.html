@@ -781,6 +781,70 @@
     user-select: none;
   }
 
+  /* 強制險 5 大圖解橫向切分卡（點擊放大） */
+  .ins-cards-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 960px) { .ins-cards-strip { grid-template-columns: repeat(2, 1fr); } }
+  .ins-img-card {
+    background: var(--bg-card);
+    border: 2px solid rgba(245, 158, 11, 0.45);
+    border-radius: 14px;
+    padding: 7px 7px 8px;
+    cursor: zoom-in;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    position: relative;
+  }
+  .ins-img-card:hover {
+    border-color: var(--amber);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.25);
+  }
+  .ins-img-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #0b1220;
+  }
+  .ins-img-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ins-img-zoom-tag {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fde047;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(253, 224, 71, 0.45);
+  }
+  .ins-img-title {
+    font-size: clamp(0.86rem, 1.38vh, 1rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .ins-img-sub {
+    font-size: clamp(0.74rem, 1.15vh, 0.84rem);
+    color: #fcd34d;
+    font-weight: 800;
+  }
+
   /* 車險配對器 */
   .ins-picker { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .ins-btn {
@@ -1031,13 +1095,47 @@
 
     <!-- s4-1：2026 強制險 300 萬＆車險配對器 -->
     <div class="sub-panel" id="s4-1">
-      <div class="info-card" style="margin-bottom:10px; border-color:rgba(245,158,11,0.55); padding:12px 18px;">
-        <h4 style="margin-bottom:6px;">🔥 2026/07/01 強制險保額大升級（保費不漲！） <span class="date-chip">以「事故日」為準</span></h4>
-        <p style="font-size:clamp(1.08rem,1.88vh,1.3rem); line-height:1.52;">
-          • 死亡給付：200 萬 → <span class="hl-red">300 萬元</span>　｜　失能給付（15 級）：最高 200 萬 → <span class="hl-red">300 萬元</span>（最低 5 萬 → <span class="hl-red">8 萬元</span>）<br/>
-          • 傷害醫療維持 <span class="hl">20 萬元</span>（含病房差額 1,500/日、膳食 180/日、看護 1,200/日限 30 日、接送費 2 萬）→ 每人總上限 220 萬 → <span class="hl-red">320 萬元</span>（舊保單自動升級！）。<br/>
-          • 被肇逃、無保車、失竊車或<span class="hl">未投保微電車</span>撞傷 → 找「<b>特別補償基金</b>」（免付費專線 <span class="hl">0800-565678</span>）先申請補償！
-        </p>
+      <div class="ins-cards-strip">
+        <div class="ins-img-card" onclick="openLightbox('assets/step4_ins1_upgrade.webp', '① 2026/07/01 強制險新制上路：死亡／失能 300 萬、每人最高 320 萬（看事故日）')">
+          <div class="ins-img-thumb">
+            <img src="assets/step4_ins1_upgrade.webp" alt="2026強制險新制上路" loading="eager" />
+            <span class="ins-img-zoom-tag">🔍 放大</span>
+          </div>
+          <div class="ins-img-title">① 2026 強制險升級</div>
+          <div class="ins-img-sub">300 萬／總上限 320 萬</div>
+        </div>
+        <div class="ins-img-card" onclick="openLightbox('assets/step4_ins2_who.webp', '② 強制險保障誰？主要保「人」，不保車損、財物與自撞駕駛')">
+          <div class="ins-img-thumb">
+            <img src="assets/step4_ins2_who.webp" alt="強制險保障誰" loading="eager" />
+            <span class="ins-img-zoom-tag">🔍 放大</span>
+          </div>
+          <div class="ins-img-title">② 強制險保障誰？</div>
+          <div class="ins-img-sub">保「人」不保車損</div>
+        </div>
+        <div class="ins-img-card" onclick="openLightbox('assets/step4_ins3_medical.webp', '③ 傷害醫療費用 20 萬怎麼賠？病房、膳食、看護、接送與輔具上限')">
+          <div class="ins-img-thumb">
+            <img src="assets/step4_ins3_medical.webp" alt="傷害醫療費用怎麼賠" loading="eager" />
+            <span class="ins-img-zoom-tag">🔍 放大</span>
+          </div>
+          <div class="ins-img-title">③ 醫療 20 萬明細</div>
+          <div class="ins-img-sub">病房／看護／接送／輔具</div>
+        </div>
+        <div class="ins-img-card" onclick="openLightbox('assets/step4_ins4_fund.webp', '④ 特別補償基金安全網（0800-565678）：肇逃、未投保、失竊車救命傘')">
+          <div class="ins-img-thumb">
+            <img src="assets/step4_ins4_fund.webp" alt="特別補償基金安全網" loading="eager" />
+            <span class="ins-img-zoom-tag">🔍 放大</span>
+          </div>
+          <div class="ins-img-title">④ 特別補償基金</div>
+          <div class="ins-img-sub">肇逃／未保 0800-565678</div>
+        </div>
+        <div class="ins-img-card" onclick="openLightbox('assets/step4_ins5_gear.webp', '⑤ 強制險只是入門裝備：保人、賠對方、補責任、護自己 4 層防護')">
+          <div class="ins-img-thumb">
+            <img src="assets/step4_ins5_gear.webp" alt="強制險只是入門裝備" loading="eager" />
+            <span class="ins-img-zoom-tag">🔍 放大</span>
+          </div>
+          <div class="ins-img-title">⑤ 4 層車險裝備欄</div>
+          <div class="ins-img-sub">強制＋責任＋超額＋車體</div>
+        </div>
       </div>
 
       <div class="info-card" style="flex:1; padding:12px 18px;">
