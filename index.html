@@ -590,20 +590,21 @@
   .st-sub { color: #fff; font-size: clamp(0.92rem, 1.45vh, 1.1rem); font-weight: 800; margin-top: 4px; }
 
   /* ===== STEP 3：放撥拍移等 互動排序＋國道防二次事故 ===== */
-  .order-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+  .order-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; margin-bottom: 10px; }
   @media (max-width: 900px) { .order-grid { grid-template-columns: repeat(2, 1fr); } }
   .step-card {
     background: var(--bg-card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: clamp(12px, 1.8vh, 18px) 12px;
+    padding: 8px 9px 10px;
     text-align: center;
     cursor: pointer;
     transition: all 0.25s;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    position: relative;
   }
   .step-card:hover { border-color: var(--amber); transform: translateY(-3px); }
   .step-card.done {
@@ -612,21 +613,58 @@
   }
   .step-card.wrong { animation: shake 0.35s; border-color: var(--danger); }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .step-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .step-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .step-num {
-    width: 34px;
-    height: 34px;
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 30px;
+    height: 30px;
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.2);
-    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    color: #fde047;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 900;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
   }
-  .step-card.done .step-num { background: #22c55e; color: #052e16; }
-  .step-word { font-size: clamp(1.5rem, 2.8vh, 2.1rem); font-weight: 900; color: #fde047; }
-  .step-desc { font-size: clamp(0.86rem, 1.4vh, 1rem); color: #e2e8f0; line-height: 1.45; }
+  .step-card.done .step-num { background: #22c55e; color: #052e16; border-color: #bbf7d0; }
+  .step-zoom {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-zoom:hover { background: var(--amber); color: #0f172a; }
+  .step-word { font-size: clamp(1.22rem, 2.2vh, 1.65rem); font-weight: 900; color: #fde047; line-height: 1.1; }
+  .step-desc { font-size: clamp(0.78rem, 1.25vh, 0.9rem); color: #e2e8f0; line-height: 1.36; }
 
   .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; flex: 1; align-items: stretch; }
   @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
@@ -1309,7 +1347,8 @@
       q: "「倒車不小心擦到路邊停著的車，車上沒人、也沒人受傷，我很有誠意留張紙條寫我電話夾在雨刷上就開走，應該沒事吧？」",
       stampMain: "一樣算肇事逃逸！",
       stampSub: "罰 1~3 千＋吊扣駕照 1~3 月＋講習",
-      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="45" y="95" width="140" height="58" rx="12" fill="#64748b"/><text x="115" y="128" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">路邊被擦撞車輛</text><rect x="215" y="62" width="125" height="96" rx="8" fill="#fef08a" stroke="#f59e0b" stroke-width="3"/><text x="277" y="96" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">不好意思刮到</text><text x="277" y="122" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">0912-XXX-XXX</text><text x="277" y="146" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="900">❌ 沒報警不算數！</text></svg>`,
+      img: "assets/step2_scene2.webp",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/></svg>`,
       res: `<ul>
         <li>🚨 <strong>道交條例第 62 條</strong>：無人受傷但沒依規定報警處置就逃逸，處 <strong>1,000～3,000 元罰鍰</strong>，並<strong>吊扣駕照 1～3 個月＋強制道安講習</strong>！</li>
         <li>✅ <strong>正確自保做法</strong>：就算對方不在車上，也一定要<strong>原地打 110 報警留紀錄</strong>，千萬別只留紙條就走（紙條吹走或對方報肇逃就百口莫辯！）。</li>
@@ -1320,7 +1359,8 @@
       q: "「我是開大車或側邊輕微擦過，真的完全沒感覺、不知道有撞到人，收到監理站吊銷駕照處分怎麼辦？」",
       stampMain: "2026/11 大法庭新見解！",
       stampSub: "行政吊照限「故意」・但仍須查刑責",
-      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/><rect x="40" y="40" width="300" height="160" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><text x="190" y="84" text-anchor="middle" fill="#38bdf8" font-size="17" font-weight="900">最高行政法院大法庭</text><text x="190" y="114" text-anchor="middle" fill="#fde047" font-size="19" font-weight="900">115 年度大字第 2 號裁定</text><text x="190" y="150" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">行政吊照須以「故意逃逸」為要件</text><text x="190" y="176" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">※ 不拘束刑法 185-4 刑事法院認定！</text></svg>`,
+      img: "assets/step2_scene3.webp",
+      svg: `<svg viewBox="0 0 380 240"><rect width="380" height="240" fill="#0b1220"/></svg>`,
       res: `<ul>
         <li>⚖️ <strong>2026/11 最新大法庭裁定</strong>：道交條例第 62 條吊銷駕照限於<strong>「故意」逃逸</strong>，若客觀證實真的不知發生擦撞，監理機關不得吊照。</li>
         <li>⚠️ <strong>但刑責分開算</strong>：檢察官與刑事法官仍會看行車記錄器、撞擊聲與煞車反應嚴格認定。若故意肇逃致傷吊銷駕照<strong>禁考 3 年</strong>（且重考須上駕訓班）；致重傷死亡<strong>終身禁考</strong>！</li>
@@ -1350,21 +1390,29 @@
 
   // ===== STEP 3：放撥拍移等 互動排序 =====
   const ORDER_STEPS = [
-    { seq: 1, word: "放", desc: "開雙黃燈、於車後適當距離放置故障三角牌" },
-    { seq: 2, word: "撥", desc: "撥打 110 報警、有人受傷撥 119 救護並通知保險" },
-    { seq: 3, word: "拍", desc: "拍遠景標線、近景撞點、車牌與四輪定位（或劃線）" },
-    { seq: 4, word: "移", desc: "A3 無人傷亡且車能開，拍完速移至路旁安全處" },
-    { seq: 5, word: "等", desc: "退至安全處所平靜等候警方到場處理做筆錄" }
+    { seq: 1, word: "放", img: "assets/step3_order1_put.webp", desc: "開雙黃燈、於車後適當距離放置故障三角牌" },
+    { seq: 2, word: "撥", img: "assets/step3_order2_call.webp", desc: "撥打 110 報警、有人受傷撥 119 救護並通知保險" },
+    { seq: 3, word: "拍", img: "assets/step3_order3_photo.webp", desc: "拍遠景標線、近景撞點、車牌與四輪定位（或劃線）" },
+    { seq: 4, word: "移", img: "assets/step3_order4_move.webp", desc: "A3 無人傷亡且車能開，拍完速移至路旁安全處" },
+    { seq: 5, word: "等", img: "assets/step3_order5_wait.webp", desc: "退至安全處所平靜等候警方到場處理做筆錄" }
   ];
   let nextSeq = 1;
   let shuffledSteps = [ORDER_STEPS[2], ORDER_STEPS[0], ORDER_STEPS[4], ORDER_STEPS[1], ORDER_STEPS[3]];
+  function zoomOrderImg(e, img, title) {
+    e.stopPropagation();
+    openLightbox(img, title);
+  }
   function renderOrder() {
     const grid = document.getElementById('orderGrid');
     grid.innerHTML = shuffledSteps.map((st, idx) => {
       const done = st.seq < nextSeq;
       return `
         <div class="step-card ${done ? 'done' : ''}" id="ord-${idx}" onclick="pickOrder(${st.seq}, ${idx})">
-          <div class="step-num">${done ? st.seq : '?'}</div>
+          <div class="step-thumb-wrap">
+            <img src="${st.img}" alt="${st.word}：${st.desc}" loading="eager" />
+            <div class="step-num">${done ? st.seq : '?'}</div>
+            <button type="button" class="step-zoom" title="放大圖片" onclick="zoomOrderImg(event, '${st.img}', '【${st.word}】${st.desc}')">🔍</button>
+          </div>
           <div class="step-word">${st.word}</div>
           <div class="step-desc">${st.desc}</div>
         </div>`;
