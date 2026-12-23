@@ -691,6 +691,27 @@
   }
   .info-card li, .info-card p { font-size: clamp(1.16rem, 2.05vh, 1.42rem); color: #e2e8f0; line-height: 1.5; }
   .info-card ul { padding-left: 22px; display: flex; flex-direction: column; gap: 7px; }
+  .info-card.full-img-card {
+    padding: 8px;
+    background: #0b1220;
+    cursor: zoom-in;
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+  }
+  .info-card.full-img-card:hover {
+    border-color: var(--amber);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22);
+  }
+  .info-card.full-img-card img {
+    width: 100%;
+    height: 100%;
+    max-height: clamp(320px, 60vh, 520px);
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+  }
   .date-chip { font-size: 0.9rem; background: rgba(245, 158, 11, 0.22); color: #fcd34d; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
 
   /* ===== STEP 4：黃金時間軸＋2026 強制險 300 萬車險配對器 ===== */
@@ -1051,23 +1072,13 @@
     <!-- s3-1：國道防二次事故＋4 大叮嚀 -->
     <div class="sub-panel" id="s3-1">
       <div class="two-col">
-        <div class="info-card" style="border-color:rgba(245,158,11,0.5);">
-          <h4>🛣️ 高速公路防止「二次事故」保命 SOP <span class="date-chip">國道必背</span></h4>
-          <ul>
-            <li><b>1. 開雙黃燈、穿反光背心</b>（若車上有備妥），下車永遠<span class="hl-red">面對來車方向</span>警戒。</li>
-            <li><b>2. 擺放故障標誌</b>：國道車速快，三角警告牌應放於車後 <span class="hl-red">100 公尺以上</span>處（一般道路 30～100 公尺）。</li>
-            <li><b>3. 人員立刻撤離</b>：所有乘客迅速退到<span class="hl-red">護欄外或安全處所</span>，絕不可站在車道或車旁聊天看車損！</li>
-            <li><b>4. 快速通報</b>：撥打 110 / 1968 或用「高速公路 1968 App」一鍵定位報案。</li>
-          </ul>
+        <div class="info-card full-img-card" style="border-color:rgba(245,158,11,0.55);" onclick="openLightbox('assets/step3_highway_sop.webp', '🛣️ 國道防止二次事故｜保命四步驟')">
+          <button type="button" class="card-mini-btn scene-zoom-btn" onclick="event.stopPropagation(); openLightbox('assets/step3_highway_sop.webp', '🛣️ 國道防止二次事故｜保命四步驟')">🔍 點圖放大</button>
+          <img src="assets/step3_highway_sop.webp" alt="國道防止二次事故保命四步驟" loading="eager" />
         </div>
-        <div class="info-card">
-          <h4>⚠️ 現場最容易漏掉的 4 大保命叮嚀 <span class="date-chip">實戰防坑</span></h4>
-          <ul>
-            <li><b>確認駕駛人身分</b>：第一時間拍下／確認是誰開的車，<span class="hl-red">防止對方找人頂替冒充</span>逃避酒駕或無照責任！</li>
-            <li><b>保全人證與監視器</b>：記下目擊證人電話，立刻觀察周邊店家／路口監視器，請員警協助調閱（很多只存 7 天！）。</li>
-            <li><b>機車倒地「漏油防滑」</b>：撞擊後油箱破裂漏油極易造成後方機車摔車，應立即以<span class="hl-red">木屑或沙子覆蓋吸附</span>再清除。</li>
-            <li><b>務必撤除三角牌</b>：現場排除離開前，記得把故障標誌收走。</li>
-          </ul>
+        <div class="info-card full-img-card" onclick="openLightbox('assets/step3_four_tips.webp', '⚠️ 事故現場最容易漏掉的 4 大叮嚀')">
+          <button type="button" class="card-mini-btn scene-zoom-btn" onclick="event.stopPropagation(); openLightbox('assets/step3_four_tips.webp', '⚠️ 事故現場最容易漏掉的 4 大叮嚀')">🔍 點圖放大</button>
+          <img src="assets/step3_four_tips.webp" alt="事故現場最容易漏掉的4大叮嚀" loading="eager" />
         </div>
       </div>
     </div>
@@ -1597,10 +1608,10 @@
 
   // ===== STEP 4：事故後黃金時間軸 =====
   const TIMELINE_DATA = [
-    { time: "事發當下", lbl: "報案＆登記聯單", img: "", title: "1️⃣ 事故當下：一定要拿到「道路交通事故當事人登記聯單」", body: "務必報警處理並保留「登記聯單」（上有事故編號、雙方資料），這是後續申請現場圖、初判表與保險理賠的唯一憑證！" },
-    { time: "5 日內", lbl: "通知保險公司", img: "", title: "2️⃣ 事故發生起 5 日內：向保險公司申請出險備案", body: "帶著強制保險證、行照、駕照、印章向所屬保險公司辦理理賠手續（或先打保卡上免付費電話備案），千萬別私下和解才通知！" },
-    { time: "7 日後", lbl: "現場圖＆照片", img: "", title: "3️⃣ 事故滿 7 日後：線上免費申請「現場圖」與「現場照片」", body: "免跑警局！上內政部警政署官方系統，支援<b>健保卡＋手機門號</b>線上驗證，檔案產出後 <span class='hl-red'>7 日內下載</span>！<br/><a class='tl-ext-link' href='https://tm2.npa.gov.tw/NM105-505ClientRWD2/TM02A01Q_01.jsp' target='_blank' rel='noopener noreferrer'>🔗 開啟「警政署道路交通事故資料申請系統」↗</a>" },
-    { time: "30 日後", lbl: "申請初判表", img: "", title: "4️⃣ 事故滿 30 日後：申請「初步分析研判表（初判表）」", body: "一樣在警政署官網免費申請！初判表會列出警方初步研判雙方可能違規事實，作為後續區公所調解與保險理賠的重要依據。<br/><a class='tl-ext-link' href='https://tm2.npa.gov.tw/NM105-505ClientRWD2/TM02A01Q_01.jsp' target='_blank' rel='noopener noreferrer'>🔗 前往警政署官網線上申請初判表 ↗</a>" },
+    { time: "事發當下", lbl: "報案＆登記聯單", img: "assets/step4_tl1_receipt.webp", title: "1️⃣ 事故當下：一定要拿到「道路交通事故當事人登記聯單」", body: "務必報警處理並保留「登記聯單」（上有事故編號、雙方資料），這是後續申請現場圖、初判表與保險理賠的唯一憑證！" },
+    { time: "5 日內", lbl: "通知保險公司", img: "assets/step4_tl2_insurance.webp", title: "2️⃣ 事故發生起 5 日內：向保險公司申請出險備案", body: "帶著強制保險證、行照、駕照、印章向所屬保險公司辦理理賠手續（或先打保卡上免付費電話備案），千萬別私下和解才通知！" },
+    { time: "7 日後", lbl: "現場圖＆照片", img: "assets/step4_tl3_photos.webp", title: "3️⃣ 事故滿 7 日後：線上免費申請「現場圖」與「現場照片」", body: "免跑警局！上內政部警政署官方系統，支援<b>健保卡＋手機門號</b>線上驗證，檔案產出後 <span class='hl-red'>7 日內下載</span>！<br/><a class='tl-ext-link' href='https://tm2.npa.gov.tw/NM105-505ClientRWD2/TM02A01Q_01.jsp' target='_blank' rel='noopener noreferrer'>🔗 開啟「警政署道路交通事故資料申請系統」↗</a>" },
+    { time: "30 日後", lbl: "申請初判表", img: "assets/step4_tl4_report.webp", title: "4️⃣ 事故滿 30 日後：申請「初步分析研判表（初判表）」", body: "一樣在警政署官網免費申請！初判表會列出警方初步研判雙方可能違規事實，作為後續區公所調解與保險理賠的重要依據。<br/><a class='tl-ext-link' href='https://tm2.npa.gov.tw/NM105-505ClientRWD2/TM02A01Q_01.jsp' target='_blank' rel='noopener noreferrer'>🔗 前往警政署官網線上申請初判表 ↗</a>" },
     { time: "6 個月內", lbl: "鑑定＆刑事提告", img: "", title: "5️⃣ 6 個月內兩件大事：① 申請車禍鑑定 ② 刑事過失傷害提告", body: "• <b>不服初判表</b>：6 個月內自費 <span class='hl-red'>3,000 元</span>向「車輛行車事故鑑定委員會」申請鑑定（會通知當事人到會說明）；不服鑑定可於收到翌日起 <span class='hl-red'>30 日內</span>自費 <span class='hl-red'>2,000 元</span>申請覆議（限 1 次）。<br/>• <b>有人受傷談不攏</b>：過失傷害為告訴乃論，務必於事發 <span class='hl-red'>6 個月內</span>提告，逾期即喪失權利！" },
     { time: "2 年內", lbl: "民事求償時效", img: "", title: "6️⃣ 2 年內：民事侵權損害賠償請求權（民法第 197 條）", body: "車損、醫療費、工作損失、精神撫慰金等民事求償，自知有損害及賠償義務人起 <span class='hl-red'>2 年內</span>必須起訴或完成調解（最長自事故起 10 年），切勿一拖再拖放到過期！" }
   ];
