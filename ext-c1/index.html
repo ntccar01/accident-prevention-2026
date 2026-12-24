@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>延伸課 C1｜看懂「以刑逼民」與和解防雷｜車禍法律小常識（15 分鐘互動教材）</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-soft: #273449;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --border: rgba(148, 163, 184, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 60%, #090d16 100%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 頂部單行導覽列 */
+  header {
+    flex-shrink: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #fff;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .brand h1 { font-size: clamp(0.92rem, 1.15vw, 1.08rem); font-weight: 900; color: #fff; white-space: nowrap; }
+
+  .nav-steps { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; }
+  .nav-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+    font-weight: 700;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: #fff; border-color: var(--accent); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.42);
+  }
+  .nav-time { font-size: 0.7rem; background: rgba(255,255,255,0.16); padding: 1px 4px; border-radius: 4px; }
+
+  .header-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .tool-btn {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .tool-btn:hover { background: var(--accent); color: #0f172a; }
+  .tool-btn.red-toggle {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+  .tool-btn.red-toggle.active {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: #fff;
+    border-color: #fecaca;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 7px;
+    border-radius: 8px;
+  }
+  .timer-display {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--amber);
+    min-width: 46px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: var(--bg-card-soft);
+    color: #fff;
+    border: none;
+    padding: 3px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .timer-btn:hover { background: var(--accent); color: #0f172a; }
+
+  /* 主內容區 */
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(8px, 1.4vh, 14px) 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .section { display: none; flex: 1; flex-direction: column; min-height: 0; animation: fadeIn 0.3s ease; }
+  .section.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(8px, 1.2vh, 12px);
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .section-tag { color: #c084fc; font-weight: 900; font-size: clamp(0.8rem, 1.2vh, 0.94rem); margin-bottom: 2px; }
+  .section-title { font-size: clamp(1.32rem, 2.4vh, 1.82rem); font-weight: 900; line-height: 1.2; }
+  .section-sub { color: var(--text-muted); font-size: clamp(0.92rem, 1.45vh, 1.06rem); margin-top: 3px; }
+
+  .hl { color: #fde047; font-weight: 800; }
+  .hl-red, .quiz-exp b, .scene-result strong, .key-point strong {
+    color: #ff5c6c;
+    font-weight: 900;
+    background: rgba(255, 92, 108, 0.14);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .ghost-btn {
+    background: var(--bg-card);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+  .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cta-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* 紅字透視模式 */
+  body.red-focus-mode .key-point,
+  body.red-focus-mode .scene-result,
+  body.red-focus-mode .check-desc,
+  body.red-focus-mode .quiz-exp {
+    color: rgba(148, 163, 184, 0.35) !important;
+  }
+  body.red-focus-mode .hl-red,
+  body.red-focus-mode .quiz-exp b,
+  body.red-focus-mode .scene-result strong,
+  body.red-focus-mode .key-point strong {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.72);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* 共用雙欄舞台 */
+  .stage-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(14px, 2vh, 22px);
+    align-items: stretch;
+  }
+  @media (max-width: 880px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .visual-pane {
+    position: relative;
+    background: #0b1220;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .visual-pane img {
+    width: 100%;
+    height: 100%;
+    max-height: clamp(280px, 54vh, 470px);
+    object-fit: contain;
+    border-radius: 12px;
+    cursor: zoom-in;
+    display: block;
+  }
+  .zoom-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    background: rgba(15, 23, 42, 0.86);
+    color: #fde047;
+    border: 1.5px solid rgba(253, 224, 71, 0.45);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .zoom-pill:hover { background: var(--amber); color: #0f172a; }
+
+  .info-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* STEP 1：5 頁分頁膠囊 */
+  .pill-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; flex-shrink: 0; }
+  .pill-tab {
+    flex: 1;
+    min-width: 145px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    color: #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: clamp(0.86rem, 1.38vh, 0.98rem);
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .pill-tab.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(37, 99, 235, 0.35));
+    border-color: #a855f7;
+    color: #fff;
+  }
+  .key-card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .key-card h3 { font-size: clamp(1.22rem, 2.15vh, 1.55rem); font-weight: 900; color: #fde047; margin-bottom: 8px; }
+  .key-point { font-size: clamp(1.06rem, 1.85vh, 1.28rem); color: #e2e8f0; line-height: 1.58; }
+  .pro-tip {
+    background: rgba(34, 197, 94, 0.12);
+    border-left: 4px solid #22c55e;
+    border-radius: 0 12px 12px 0;
+    padding: 10px 14px;
+    font-size: clamp(0.96rem, 1.6vh, 1.14rem);
+    color: #dcfce7;
+    line-height: 1.5;
+  }
+
+  /* STEP 2：3 大地雷判案 + 動態紅章 */
+  .scene-q {
+    background: rgba(245, 158, 11, 0.14);
+    border-left: 5px solid var(--amber);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: clamp(1rem, 1.7vh, 1.18rem);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .reveal-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    border: none;
+    padding: 11px;
+    border-radius: 12px;
+    font-size: 1.08rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .scene-result {
+    display: none;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid rgba(239, 68, 68, 0.55);
+    border-radius: 14px;
+    padding: 12px 15px;
+    animation: fadeIn 0.25s ease;
+  }
+  .scene-result.show { display: block; }
+  .scene-result ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .scene-result li { font-size: clamp(0.96rem, 1.62vh, 1.14rem); line-height: 1.48; }
+
+  @keyframes stampPop { 0% { transform: scale(2.3) rotate(-18deg); opacity: 0; } 100% { transform: scale(1) rotate(-10deg); opacity: 1; } }
+  .html-stamp {
+    position: absolute;
+    z-index: 8;
+    display: none;
+    background: rgba(185, 28, 28, 0.94);
+    border: 4px solid #fef08a;
+    border-radius: 14px;
+    padding: 14px 24px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+  }
+  .html-stamp.show { display: block; animation: stampPop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards; }
+  .st-main { color: #fef08a; font-size: clamp(1.32rem, 2.5vh, 1.85rem); font-weight: 900; }
+  .st-sub { color: #fff; font-size: clamp(0.9rem, 1.45vh, 1.08rem); font-weight: 800; margin-top: 4px; }
+
+  /* STEP 3：互動防雷檢核清單 */
+  .check-list { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    background: rgba(15, 23, 42, 0.78);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    transition: all 0.2s;
+  }
+  .check-item:hover { border-color: var(--amber); }
+  .check-item.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+  .check-item.checked { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); }
+  .check-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .check-item.checked .check-box { background: #22c55e; border-color: #86efac; color: #052e16; }
+  .check-title { font-size: clamp(1rem, 1.7vh, 1.18rem); font-weight: 900; color: #fff; }
+  .check-desc { font-size: clamp(0.86rem, 1.4vh, 1rem); color: #cbd5e1; line-height: 1.42; margin-top: 2px; }
+  .shield-banner {
+    display: none;
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.28), rgba(14, 116, 144, 0.3));
+    border: 2px solid #4ade80;
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: clamp(0.98rem, 1.65vh, 1.14rem);
+    font-weight: 900;
+    color: #bbf7d0;
+  }
+  .shield-banner.show { display: block; animation: fadeIn 0.3s ease; }
+
+  /* STEP 4：4 題測驗＋收尾金句 */
+  .quiz-stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .quiz-stage { grid-template-columns: 1fr; } }
+  .quiz-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(16px, 2.2vh, 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .quiz-progress { font-weight: 900; color: var(--accent); font-size: 1.12rem; }
+  .quiz-score { background: rgba(34, 197, 94, 0.18); color: #86efac; padding: 4px 12px; border-radius: 999px; font-weight: 900; }
+  .quiz-q { font-size: clamp(1.25rem, 2.2vh, 1.58rem); font-weight: 900; line-height: 1.4; margin-bottom: 14px; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 12px; }
+  @media (max-width: 680px) { .quiz-opts { grid-template-columns: 1fr; } }
+  .opt-btn {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: clamp(1rem, 1.7vh, 1.18rem);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: #22c55e; color: #dcfce7; }
+  .opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; color: #fee2e2; }
+  .quiz-exp {
+    display: none;
+    background: rgba(15, 23, 42, 0.88);
+    border-left: 4px solid var(--amber);
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: clamp(0.98rem, 1.65vh, 1.16rem);
+    line-height: 1.52;
+    margin-bottom: 12px;
+  }
+  .quiz-exp.show { display: block; animation: fadeIn 0.25s ease; }
+
+  .finale-card {
+    background: var(--bg-card);
+    border: 1.5px solid rgba(168, 85, 247, 0.45);
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .finale-card img {
+    width: 100%;
+    border-radius: 12px;
+    cursor: zoom-in;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  /* 彈窗：放大燈箱、破冰提問 */
+  .img-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(2, 6, 23, 0.92);
+    backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: zoom-out;
+  }
+  .img-lightbox.open { display: flex; }
+  .img-lightbox img {
+    max-width: 96vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(148, 163, 184, 0.35);
+  }
+  .lb-bar { margin-top: 12px; color: #e2e8f0; font-size: 0.96rem; font-weight: 800; }
+  .lb-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    background: rgba(239, 68, 68, 0.9);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .icebreaker-box {
+    background: linear-gradient(155deg, #1e293b, #0f172a);
+    border: 2px solid rgba(245, 158, 11, 0.65);
+    border-radius: 20px;
+    width: min(760px, 94vw);
+    padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .icebreaker-q { font-size: clamp(1.25rem, 2.3vh, 1.56rem); font-weight: 900; color: #fff; line-height: 1.48; margin: 14px 0; }
+  .icebreaker-tip {
+    background: rgba(245, 158, 11, 0.14);
+    border-left: 4px solid var(--amber);
+    color: #fde68a;
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 1.06rem;
+    line-height: 1.58;
+    display: none;
+    margin-bottom: 14px;
+  }
+  .icebreaker-tip.show { display: block; }
+
+  /* 🎯 雷射筆（點擊穿透） */
+  body.laser-mode, body.laser-mode * { cursor: none !important; }
+  .laser-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff2a2a 42%, rgba(239, 68, 68, 0.85) 70%, rgba(239, 68, 68, 0) 100%);
+    box-shadow: 0 0 8px 3px rgba(255, 42, 42, 0.9), 0 0 22px 8px rgba(239, 68, 68, 0.55);
+    pointer-events: none;
+    z-index: 10002;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  body.laser-mode .laser-dot.visible { opacity: 1; }
+  .laser-ripple {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 2.5px solid #ff4d4d;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+    pointer-events: none;
+    z-index: 10001;
+    animation: laserRippleAnim 0.48s ease-out forwards;
+  }
+  @keyframes laserRippleAnim {
+    0% { transform: scale(0.8); opacity: 0.95; }
+    100% { transform: scale(3.4); opacity: 0; }
+  }
+
+  footer {
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid var(--border);
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .foot-nav { display: flex; gap: 8px; }
+  @media (max-width: 1120px) { .brand-badge, .nav-time { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">延伸課 C1・15 分鐘</span>
+    <h1>車禍法律小常識：看懂「以刑逼民」</h1>
+  </div>
+  <nav class="nav-steps" aria-label="延伸課章節">
+    <button class="nav-btn active" onclick="goStep(0)">1. 以刑逼民邏輯 <span class="nav-time">3分</span></button>
+    <button class="nav-btn" onclick="goStep(1)">2. 簽字還被告？ <span class="nav-time">4分</span></button>
+    <button class="nav-btn" onclick="goStep(2)">3. 完美防禦心法 <span class="nav-time">4分</span></button>
+    <button class="nav-btn" onclick="goStep(3)">4. 實戰搶答 <span class="nav-time">4分</span></button>
+  </nav>
+  <div class="header-tools">
+    <button class="tool-btn red-toggle" id="laserToggleBtn" onclick="toggleLaserMode()" title="開啟投影雷射筆（快捷鍵：L）">🎯 雷射筆</button>
+    <button class="tool-btn" onclick="openIcebreaker()" title="隨機抽一題法律小常識破冰提問">🎲 破冰提問</button>
+    <button class="tool-btn red-toggle" id="redFocusBtn" onclick="toggleRedFocus()" title="一鍵高亮紅字重點（快捷鍵：R）">🔴 紅字透視</button>
+    <button class="tool-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+    <div class="timer-box" title="15 分鐘延伸課倒數計時器">
+      <span class="timer-display" id="timerDisplay">15:00</span>
+      <button class="timer-btn" id="timerToggle" onclick="toggleTimer()">開始</button>
+      <button class="timer-btn" onclick="resetTimer()">重設</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== STEP 1：看懂「以刑逼民」的法律邏輯 ==================== -->
+  <section class="section active" id="step-0">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 1｜車禍法律小常識（建議 3 分鐘）</div>
+        <h2 class="section-title">為什麼車禍談賠償，對方動不動就說「我要告你刑事」？</h2>
+      </div>
+    </div>
+
+    <div class="pill-tabs" id="s1Tabs"></div>
+
+    <div class="stage-grid">
+      <div class="visual-pane" id="s1Visual"></div>
+      <div class="info-pane" id="s1Info"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2：為什麼簽了字還是被告？（3 情境地雷判案） ==================== -->
+  <section class="section" id="step-1">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 2｜和解隱藏地雷（建議 4 分鐘）</div>
+        <h2 class="section-title">和解書寫了「互不追究」，為什麼最後還是收到法院傳票？</h2>
+      </div>
+    </div>
+
+    <div class="pill-tabs" id="s2Tabs"></div>
+
+    <div class="stage-grid">
+      <div class="visual-pane" id="s2Visual"></div>
+      <div class="info-pane">
+        <h3 id="s2Title" style="font-size:clamp(1.18rem,2vh,1.48rem); font-weight:900;"></h3>
+        <div class="scene-q" id="s2Q"></div>
+        <button class="reveal-btn" id="s2RevealBtn" onclick="revealS2()">⚖️ 揭曉法律真相！</button>
+        <div class="scene-result" id="s2Result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3：終結訴訟噩夢（互動防禦檢核清單） ==================== -->
+  <section class="section" id="step-2">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 3｜自保實戰攻略（建議 4 分鐘）</div>
+        <h2 class="section-title">和解簽名前逐條打勾！5 個動作徹底斬斷事後反悔風險</h2>
+      </div>
+      <button class="ghost-btn" onclick="resetChecks()">🔄 重置勾選</button>
+    </div>
+
+    <div class="stage-grid">
+      <div class="info-pane" style="justify-content:space-between;">
+        <div class="check-list" id="checkList"></div>
+        <div class="shield-banner" id="shieldBanner">🛡️ 全部確認完成！這才是真正保護自己的完美和解防禦盾牌！</div>
+      </div>
+      <div class="visual-pane" id="s3Visual"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4：實戰 4 題快問快答＋結語 ==================== -->
+  <section class="section" id="step-3">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 4｜4 題法律小常識檢核（建議 4 分鐘）</div>
+        <h2 class="section-title">聽完這 15 分鐘，你還會被和解陷阱坑到嗎？</h2>
+      </div>
+    </div>
+
+    <div class="quiz-stage">
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <span class="quiz-progress" id="quizProgress">第 1 / 4 題</span>
+          <span class="quiz-score" id="quizScore">目前答對：0 題</span>
+        </div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-exp" id="quizExp"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="ghost-btn" onclick="restartQuiz()">🔄 重新測驗</button>
+          <button class="cta-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">下一題 →</button>
+        </div>
+      </div>
+
+      <div class="finale-card">
+        <div style="font-size:1.05rem; font-weight:900; color:#e9d5ff;">💡 法律是保護雙方的工具，而非二次傷害的武器</div>
+        <img src="assets/c1_slide_14.webp" alt="法律是保護雙方的工具" onclick="openLightbox('assets/c1_slide_14.webp', '法律是保護雙方的工具，而非造成二次傷害的武器')" title="點擊全螢幕放大" />
+        <div style="font-size:0.94rem; color:#cbd5e1; line-height:1.5;">
+          複雜車禍案件請務必善用<b>區公所調解委員會</b>或尋求專業律師協助，讓每一次簽名都真正買回平靜。
+        </div>
+        <a href="./以刑逼民_和解防雷法律小常識卡_A4列印版.html" target="_blank" style="text-align:center; text-decoration:none; background:rgba(245,158,11,0.18); color:#fde047; border:1.5px solid rgba(245,158,11,0.5); padding:9px 12px; border-radius:10px; font-weight:900; font-size:0.95rem;">
+          🖨️ 開啟 A4《和解防雷法律小常識卡》列印版 ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>📖 道安講習 UNIT 03 延伸微課程 C1《了解「以刑逼民」背後的法律邏輯》｜鍵盤 ← / → 換關・L 雷射筆・R 紅字透視</div>
+  <div class="foot-nav">
+    <button class="ghost-btn" onclick="prevStep()">← 上一關</button>
+    <button class="ghost-btn" onclick="nextStep()">下一關 →</button>
+  </div>
+</footer>
+
+<!-- 圖片全螢幕放大檢視 -->
+<div class="img-lightbox" id="imgLightbox" onclick="closeLightbox()" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" onclick="closeLightbox()">✕ 關閉 (ESC)</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-bar"><span id="lbCaption"></span>｜<span style="color:#94a3b8; font-weight:700;">點擊任意處或按 ESC 關閉</span></div>
+</div>
+
+<!-- 🎲 破冰提問彈窗 -->
+<div class="modal-backdrop" id="icebreakerModal" onclick="if(event.target===this) closeIcebreaker()" role="dialog" aria-modal="true">
+  <div class="icebreaker-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand-badge" style="font-size:0.86rem; padding:4px 12px;">🎲 法律小常識破冰提問</span>
+      <button class="ghost-btn" onclick="closeIcebreaker()">✕ 關閉</button>
+    </div>
+    <div class="icebreaker-q" id="icebreakerQ"></div>
+    <div class="icebreaker-tip" id="icebreakerTip"></div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+      <button class="ghost-btn" id="toggleIceTipBtn" onclick="toggleIceTip()">💡 顯示講師接話提示</button>
+      <button class="cta-btn" style="padding:9px 18px;" onclick="nextIcebreaker()">🎲 再抽一題！</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎯 投影雷射筆 -->
+<div class="laser-dot" id="laserDot" aria-hidden="true"></div>
+
+<script>
+  // ===== 導覽與 15 分鐘計時器 =====
+  let currentStep = 0;
+  function goStep(idx) {
+    currentStep = Math.max(0, Math.min(3, idx));
+    document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === currentStep));
+    document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === currentStep));
+  }
+  function nextStep() { if (currentStep < 3) goStep(currentStep + 1); }
+  function prevStep() { if (currentStep > 0) goStep(currentStep - 1); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  let timeLeft = 15 * 60, timerId = null;
+  function renderTimer() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    const el = document.getElementById('timerDisplay');
+    el.textContent = `${m}:${s}`;
+    el.style.color = timeLeft <= 180 ? '#ef4444' : '#f59e0b';
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('timerToggle');
+    if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = '繼續'; }
+    else {
+      timerId = setInterval(() => {
+        if (timeLeft > 0) { timeLeft--; renderTimer(); }
+        else { clearInterval(timerId); timerId = null; btn.textContent = '時間到'; }
+      }, 1000);
+      btn.textContent = '暫停';
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerId); timerId = null; timeLeft = 15 * 60;
+    document.getElementById('timerToggle').textContent = '開始';
+    renderTimer();
+  }
+
+  // ===== 🎯 雷射筆（L）、🔴 紅字透視（R）、🎲 破冰提問、Lightbox =====
+  const laserDot = document.getElementById('laserDot');
+  function toggleLaserMode() {
+    const on = document.body.classList.toggle('laser-mode');
+    const btn = document.getElementById('laserToggleBtn');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🎯 雷射筆：開' : '🎯 雷射筆';
+    if (!on) laserDot.classList.remove('visible');
+  }
+  document.addEventListener('mousemove', (e) => {
+    if (!document.body.classList.contains('laser-mode')) return;
+    laserDot.style.transform = `translate3d(${e.clientX - 8}px, ${e.clientY - 8}px, 0)`;
+    laserDot.classList.add('visible');
+  });
+  document.addEventListener('mouseleave', () => laserDot.classList.remove('visible'));
+  document.addEventListener('mousedown', (e) => {
+    if (!document.body.classList.contains('laser-mode')) return;
+    const ripple = document.createElement('div');
+    ripple.className = 'laser-ripple';
+    ripple.style.left = `${e.clientX}px`;
+    ripple.style.top = `${e.clientY}px`;
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 500);
+  });
+
+  function toggleRedFocus() {
+    const on = document.body.classList.toggle('red-focus-mode');
+    const btn = document.getElementById('redFocusBtn');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🔴 紅字透視：開' : '🔴 紅字透視';
+  }
+
+  function openLightbox(src, caption) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCaption').textContent = caption || '';
+    document.getElementById('imgLightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('imgLightbox').classList.remove('open'); }
+
+  const ICEBREAKERS = [
+    {
+      q: "Q1：車禍受傷想向對方求償 50 萬元，如果直接打民事官司要先繳約 5,000 多元裁判費；但用「刑事附帶民事訴訟」，你知道要繳多少裁判費嗎？",
+      tip: "💡 講師接話：完全免費（0 元）！這就是為什麼車禍案件幾乎都會聽到「以刑逼民」——省錢又有案底壓力，談判籌碼瞬間變超大。"
+    },
+    {
+      q: "Q2：私下簽和解書時，裡面清清楚楚寫著「雙方互不追究民刑事責任、絕不再提告」，這樣對方拿完錢就真的不能去告你了嗎？",
+      tip: "💡 講師接話：殘酷真相是——刑事「告訴權」依法不能用私人契約預先拋棄！對方拿了錢還是能去按鈴提告，所以一定要學等等第 3 關的自保心法。"
+    },
+    {
+      q: "Q3：你已經跟受傷的對方本人談好和解、錢也付清了，還有誰可以跳出來把你告上刑事法庭？",
+      tip: "💡 講師接話：依刑訴 §233，被害人的「配偶」或「法定代理人（如未成年人的父母）」擁有獨立告訴權！沒讓他們一起確認簽字，小心變成連環雷。"
+    },
+    {
+      q: "Q4：遇到假車禍碰瓷、明明沒撞到卻威脅「不賠 10 萬就告你過失傷害」的訟棍，你可以用什麼法律武器反擊？",
+      tip: "💡 講師接話：保留行車紀錄器與現場證據，對方明知沒事實卻亂提刑事告訴，可能構成「刑法誣告罪」，反過來吃上更重的刑責！"
+    }
+  ];
+  let iceIdx = -1;
+  function showIcebreaker(idx) {
+    iceIdx = idx % ICEBREAKERS.length;
+    document.getElementById('icebreakerQ').textContent = ICEBREAKERS[iceIdx].q;
+    const tip = document.getElementById('icebreakerTip');
+    tip.textContent = ICEBREAKERS[iceIdx].tip;
+    tip.classList.remove('show');
+    document.getElementById('toggleIceTipBtn').textContent = '💡 顯示講師接話提示';
+  }
+  function openIcebreaker() {
+    showIcebreaker(iceIdx < 0 ? 0 : iceIdx + 1);
+    document.getElementById('icebreakerModal').classList.add('open');
+  }
+  function closeIcebreaker() { document.getElementById('icebreakerModal').classList.remove('open'); }
+  function nextIcebreaker() { showIcebreaker(iceIdx + 1); }
+  function toggleIceTip() {
+    const shown = document.getElementById('icebreakerTip').classList.toggle('show');
+    document.getElementById('toggleIceTipBtn').textContent = shown ? '🙈 隱藏接話提示' : '💡 顯示講師接話提示';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const lbOpen = document.getElementById('imgLightbox').classList.contains('open');
+    const iceOpen = document.getElementById('icebreakerModal').classList.contains('open');
+    if (e.key === 'Escape') {
+      if (lbOpen) closeLightbox();
+      if (iceOpen) closeIcebreaker();
+      return;
+    }
+    if (e.key === 'l' || e.key === 'L') { toggleLaserMode(); return; }
+    if (e.key === 'r' || e.key === 'R') { toggleRedFocus(); return; }
+    if (lbOpen || iceOpen) return;
+    if (e.key === 'ArrowRight') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  // ===== STEP 1：5 頁原版水彩圖解 =====
+  const S1_PAGES = [
+    {
+      tab: "① 為什麼簽了字還被告？",
+      img: "assets/c1_slide_01.webp",
+      title: "車禍和解的隱藏陷阱",
+      body: "許多人以為車禍賠錢、簽完一張紙本和解書就沒事了，卻在幾個月後收到檢察官傳票！這 15 分鐘帶你看懂<strong>「以刑逼民」</strong>背後的運作邏輯，學會保護自己的完整自保指南。",
+      tip: "💡 點擊左側水彩插圖可全螢幕放大，搭配鍵盤 L 開啟雷射筆講解！"
+    },
+    {
+      tab: "② 什麼是「刑附民」？",
+      img: "assets/c1_slide_02.webp",
+      title: "刑訴 §487：用刑事責任當槓桿",
+      body: "車禍受傷後，被害人最在意的其實是「民事賠償」，但為了逼肇事者展現誠意，常依《刑事訴訟法》第 487 條提起<strong>「刑事附帶民事訴訟」</strong>——不只<strong>免繳民事裁判費</strong>，更創造極大談判籌碼！",
+      tip: "📌 提醒：一定要先有「刑事起訴」（如過失傷害），才能提起刑事附帶民事訴訟。"
+    },
+    {
+      tab: "③ 民事 vs. 刑附民對決",
+      img: "assets/c1_slide_03.webp",
+      title: "為什麼「以刑逼民」性價比超高？",
+      body: "• <b>單純民事訴訟</b>：須預先繳納裁判費（約求償金額 1.1%），對方只面對金錢壓力。<br/>• <b>刑事附帶民事</b>：<strong>完全免繳裁判費</strong>，且對方同時面臨<strong>前科案底與牢獄風險</strong>，自然更願意坐下來談和解！",
+      tip: "💬 課堂互動：問學員「如果你是受傷的那一方，會選要付費的民事，還是免費又有壓力的刑附民？」"
+    },
+    {
+      tab: "④ 反擊假車禍訟棍",
+      img: "assets/c1_slide_04.webp",
+      title: "遇到無理勒索，你有反擊盾牌！",
+      body: "「以刑逼民」的前提是<strong>刑事責任真的可能成立</strong>！若遇上假車禍碰瓷或純屬構陷的訟棍，隨意亂提刑事告訴反而可能觸犯<strong>刑法「誣告罪」</strong>，讓對方反過來吃上重刑！",
+      tip: "🛡️ 自保關鍵：裝好行車紀錄器、現場報警留證據，就是對抗碰瓷最強的護身符。"
+    },
+    {
+      tab: "⑤ 談判的真正目的",
+      img: "assets/c1_slide_05.webp",
+      title: "不是要關人，而是為了解決問題",
+      body: "把肇事者關進監獄，並不能幫被害人付醫藥費或修車費。多數案件中，刑事壓力最終都是為了促成<strong>合理賠償與雙方和解</strong>——態度誠懇、積極處理，往往就能大幅降低衝突。",
+      tip: "🤝 記住：冷靜溝通＋保險理賠員協助，永遠比互相嗆聲告到底更省錢省心。"
+    }
+  ];
+  function selectS1(idx) {
+    const p = S1_PAGES[idx];
+    document.querySelectorAll('#s1Tabs .pill-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.getElementById('s1Visual').innerHTML = `
+      <img src="${p.img}" alt="${p.title}" onclick="openLightbox('${p.img}', '${p.title}')" title="點擊全螢幕放大" />
+      <button type="button" class="zoom-pill" onclick="openLightbox('${p.img}', '${p.title}')">🔍 放大</button>`;
+    document.getElementById('s1Info').innerHTML = `
+      <div class="key-card">
+        <h3>${p.title}</h3>
+        <div class="key-point">${p.body}</div>
+      </div>
+      <div class="pro-tip">${p.tip}</div>`;
+  }
+  document.getElementById('s1Tabs').innerHTML = S1_PAGES.map((p, i) =>
+    `<button class="pill-tab ${i===0?'active':''}" onclick="selectS1(${i})">${p.tab}</button>`
+  ).join('');
+  selectS1(0);
+
+  // ===== STEP 2：3 大和解地雷判案 =====
+  const S2_CASES = [
+    {
+      tab: "💣 地雷一：寫了「不再追究」",
+      img: "assets/c1_slide_06.webp",
+      title: "和解書寫明「不得再提告」，拿完錢就真的安全了嗎？",
+      q: "「我都賠對方 5 萬元了，白紙黑字在和解書上寫『雙方拋棄民刑事追訴權、不得再提告』，這樣應該安全下莊了吧？」",
+      stampMain: "告訴權無法私下拋棄！",
+      stampSub: "拿了錢依然能硬向檢察官提告",
+      res: `<ul>
+        <li>🚨 <strong>殘酷法律現實</strong>：刑事上的「告訴權」屬於公法權利，<strong>絕對不能用私人契約預先拋棄</strong>！</li>
+        <li>⚠️ 對方拿了錢如果反悔，仍然可以跑去地檢署提告過失傷害，檢察官還是必須依法受理偵辦。</li>
+      </ul>`
+    },
+    {
+      tab: "💣 地雷二：公訴罪也想私了",
+      img: "assets/c1_slide_07.webp",
+      title: "雙方已經談好和解，檢察官就一定會撤案嗎？",
+      q: "「我雖然有酒駕（或肇事逃逸），但我已經拿出最大誠意賠錢跟對方和解了，對方也說不告了，這樣就不會被起訴了吧？」",
+      stampMain: "非告訴乃論＝公訴罪！",
+      stampSub: "檢察官仍可主動起訴，無法免責",
+      res: `<ul>
+        <li>⚖️ <strong>告訴乃論（如一般過失傷害）</strong>：被害人不告或撤回告訴，刑事就安全落幕。</li>
+        <li>🚨 <strong>非告訴乃論（如酒駕公共危險、肇事逃逸、過失致死）</strong>：就算簽了和解書，<strong>檢察官仍須依法偵辦起訴</strong>（和解僅作為法官爭取緩刑或從輕量刑的參考）。</li>
+      </ul>`
+    },
+    {
+      tab: "💣 地雷三：家屬獨立告訴權",
+      img: "assets/c1_slide_08.webp",
+      title: "只跟受傷本人簽完和解，還有誰能把你告上法庭？",
+      q: "「受傷的是對方本人，他都已經點頭簽和解、撤告了，他的家人總不可能跳出來再告我一次吧？」",
+      stampMain: "家屬擁有獨立告訴權！",
+      stampSub: "刑訴 §233：不受被害人決定影響",
+      res: `<ul>
+        <li>🚨 <strong>《刑事訴訟法》第 233 條</strong>：被害人的<strong>配偶</strong>或<strong>法定代理人</strong>享有「獨立告訴權」，就算本人撤告，他們依然可以獨立提告！</li>
+        <li>💡 <strong>講師精準補充</strong>：若被害人已<strong>滿 18 歲成年</strong>，父母已非法定代理人（除非受監護宣告或死亡），此時要特別留意的是<strong>「配偶」</strong>；若未滿 18 歲，則務必由<strong>父母（法定代理人）</strong>一同簽署！</li>
+      </ul>`
+    }
+  ];
+  function selectS2(idx) {
+    const c = S2_CASES[idx];
+    document.querySelectorAll('#s2Tabs .pill-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.getElementById('s2Visual').innerHTML = `
+      <img src="${c.img}" alt="${c.title}" onclick="openLightbox('${c.img}', '${c.title}')" title="點擊全螢幕放大" />
+      <button type="button" class="zoom-pill" onclick="openLightbox('${c.img}', '${c.title}')">🔍 放大</button>
+      <div class="html-stamp" id="s2Stamp"><div class="st-main">${c.stampMain}</div><div class="st-sub">${c.stampSub}</div></div>`;
+    document.getElementById('s2Title').textContent = c.title;
+    document.getElementById('s2Q').textContent = c.q;
+    const r = document.getElementById('s2Result');
+    r.innerHTML = c.res;
+    r.classList.remove('show');
+    document.getElementById('s2RevealBtn').textContent = '⚖️ 揭曉法律真相！';
+  }
+  function revealS2() {
+    document.getElementById('s2Result').classList.add('show');
+    document.getElementById('s2Stamp')?.classList.add('show');
+    document.getElementById('s2RevealBtn').textContent = '✅ 已揭曉（可切換其他地雷）';
+  }
+  document.getElementById('s2Tabs').innerHTML = S2_CASES.map((c, i) =>
+    `<button class="pill-tab ${i===0?'active':''}" onclick="selectS2(${i})">${c.tab}</button>`
+  ).join('');
+  selectS2(0);
+
+  // ===== STEP 3：5 步互動防雷檢核清單（Slide 9–13） =====
+  const CHECKS = [
+    {
+      title: "① 心法一：一放一收「空白撤回」＆優先走公所調解",
+      desc: "私下和解可同時簽「告訴狀＋撤回狀」斬斷重告後患；💡 實務最穩當：直接進<strong>區公所調解委員會</strong>（鄉鎮市調解條例 §28，法院核定載明不追究即等同撤回告訴！）。",
+      img: "assets/c1_slide_09.webp"
+    },
+    {
+      title: "② 心法二：談判桌上不能只有被害人本人",
+      desc: "解除刑訴 §233 獨立告訴權地雷：邀請<strong>配偶或法定代理人（未成年人之父母）</strong>共同參與並在撤回狀／調解書上連署簽名。",
+      img: "assets/c1_slide_10.webp"
+    },
+    {
+      title: "③ 心法三：一審辯論終結前＋一手交錢一手撤告",
+      desc: "撤回告訴死線為<strong>「第一審辯論終結前」</strong>！務必讓「支付賠償金」與「遞交撤回告訴狀」同一時間同步完成。",
+      img: "assets/c1_slide_11.webp"
+    },
+    {
+      title: "④ 終極防線：對方拿錢反悔硬告，怎麼反制？",
+      desc: "若對方違約硬告或拒撤告，民事上構成<strong>不履行契約</strong>，你有權<strong>拒絕支付剩餘和解金</strong>並主張違約損害賠償！",
+      img: "assets/c1_slide_12.webp"
+    },
+    {
+      title: "⑤ 簽名前總檢核：4 項防禦清單全部打勾",
+      desc: "確認罪名（告訴／非告訴）→ 同步簽撤回（或公所調解）→ 配偶／法定代理人連署 → 一手交錢一手撤告！",
+      img: "assets/c1_slide_13.webp"
+    }
+  ];
+  let checkedSet = new Set();
+  let activeCheckIdx = 0;
+  function renderChecks() {
+    document.getElementById('checkList').innerHTML = CHECKS.map((c, i) => {
+      const isCk = checkedSet.has(i);
+      return `
+        <div class="check-item ${isCk ? 'checked' : ''} ${activeCheckIdx === i ? 'active' : ''}" onclick="toggleCheck(${i})">
+          <div class="check-box">${isCk ? '✓' : (i + 1)}</div>
+          <div>
+            <div class="check-title">${c.title}</div>
+            <div class="check-desc">${c.desc}</div>
+          </div>
+        </div>`;
+    }).join('');
+    const cur = CHECKS[activeCheckIdx];
+    document.getElementById('s3Visual').innerHTML = `
+      <img src="${cur.img}" alt="${cur.title}" onclick="openLightbox('${cur.img}', '${cur.title}')" title="點擊全螢幕放大" />
+      <button type="button" class="zoom-pill" onclick="openLightbox('${cur.img}', '${cur.title}')">🔍 放大</button>`;
+    document.getElementById('shieldBanner').classList.toggle('show', checkedSet.size === CHECKS.length);
+  }
+  function toggleCheck(idx) {
+    activeCheckIdx = idx;
+    if (checkedSet.has(idx)) checkedSet.delete(idx);
+    else checkedSet.add(idx);
+    renderChecks();
+  }
+  function resetChecks() { checkedSet.clear(); activeCheckIdx = 0; renderChecks(); }
+  renderChecks();
+
+  // ===== STEP 4：4 題實戰快問快答 =====
+  const QUIZ = [
+    {
+      q: "1. 被害人透過《刑事訴訟法》第 487 條提起「刑事附帶民事訴訟」，最大的優點是什麼？",
+      opts: ["A. 完全免繳民事裁判費，且具刑事談判壓力", "B. 不用經過警察或法院，直接去銀行領錢", "C. 沒受傷的小擦撞也能直接告刑事", "D. 可以跳過保險公司多領兩倍賠償"],
+      ans: 0,
+      exp: "✅ 正解 A！<b>刑事附帶民事訴訟完全免繳納裁判費</b>，又結合刑事案底壓力，是實務上最常見的「以刑逼民」策略（但前提須有刑事犯罪成立，純車損無人傷不適用）。"
+    },
+    {
+      q: "2. 私下簽署和解書時，若在上面寫「雙方互不追究、不得再提刑事告訴」，效力如何？",
+      opts: ["A. 絕對有效，寫了這句檢察官就會直接拒收", "B. 刑事告訴權無法透過私人契約預先拋棄，對方仍可能提告", "C. 只要有錄影存證就能拋棄告訴權", "D. 只有金額超過 10 萬元才有效"],
+      ans: 1,
+      exp: "✅ 正解 B！<b>刑事告訴權無法預先拋棄</b>！最穩妥做法是去<b>區公所調解委員會</b>（載明不追究並經法院核定等同撤告），或於和解時同步簽署撤回告訴狀。"
+    },
+    {
+      q: "3. 依《刑事訴訟法》第 233 條，除了被害人本人之外，誰還擁有「獨立告訴權」？",
+      opts: ["A. 被害人的好朋友與公司老闆", "B. 被害人的配偶，或未成年被害人的法定代理人（父母）", "C. 現場幫忙叫救護車的路人", "D. 保險公司的業務員"],
+      ans: 1,
+      exp: "✅ 正解 B！<b>配偶</b>與<b>法定代理人（如未成年人之父母）</b>擁有獨立告訴權，不受被害人本人撤告影響，因此談判簽撤回狀時記得一併邀請連署！"
+    },
+    {
+      q: "4. 針對「過失傷害」等告訴乃論案件，被害人最晚必須在什麼時間點前撤回告訴才有效？",
+      opts: ["A. 判決確定入獄後隨時都可以", "B. 第二審高等法院判決前", "C. 第一審辯論終結前", "D. 只要賠完錢沒有時間限制"],
+      ans: 2,
+      exp: "✅ 正解 C！依刑訴 §238，撤回告訴必須在<b>「第一審辯論終結前」</b>完成！和解動作一定要快，並堅持<b>「一手交錢、一手遞交撤回狀」</b>。"
+    }
+  ];
+  let qIdx = 0, qScore = 0, qAnswered = false;
+  function renderQuiz() {
+    const item = QUIZ[qIdx];
+    qAnswered = false;
+    document.getElementById('quizProgress').textContent = `第 ${qIdx + 1} / ${QUIZ.length} 題`;
+    document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    document.getElementById('quizQ').textContent = item.q;
+    document.getElementById('quizExp').classList.remove('show');
+    document.getElementById('nextQBtn').style.display = 'none';
+    document.getElementById('quizOpts').innerHTML = item.opts.map((o, i) =>
+      `<button class="opt-btn" onclick="answerQ(${i}, this)">${o}</button>`
+    ).join('');
+  }
+  function answerQ(idx, btn) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const item = QUIZ[qIdx];
+    const btns = document.querySelectorAll('#quizOpts .opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (idx === item.ans) { btn.classList.add('correct'); qScore++; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); }
+    document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    const exp = document.getElementById('quizExp');
+    exp.innerHTML = item.exp;
+    exp.classList.add('show');
+    const nextBtn = document.getElementById('nextQBtn');
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = qIdx === QUIZ.length - 1 ? '🏆 查看總成績' : '下一題 →';
+  }
+  function nextQuestion() {
+    if (qIdx < QUIZ.length - 1) { qIdx++; renderQuiz(); }
+    else {
+      document.getElementById('quizQ').innerHTML = `🎉 測驗完成！全班共答對 <span style="color:#86efac;">${qScore} / ${QUIZ.length}</span> 題！`;
+      document.getElementById('quizOpts').innerHTML = '';
+      const exp = document.getElementById('quizExp');
+      exp.innerHTML = '🛡️ <b>帶走 4 句防雷金句</b>：① 刑附民免裁判費但須真有過失 ② 告訴權無法私下拋棄 ③ 注意配偶／法定代理人獨立告訴權 ④ 一審辯論終結前，一手交錢一手撤告（或直接進公所調解）！';
+      exp.classList.add('show');
+      document.getElementById('nextQBtn').style.display = 'none';
+    }
+  }
+  function restartQuiz() { qIdx = 0; qScore = 0; renderQuiz(); }
+  renderQuiz();
+</script>
+</body>
+</html>

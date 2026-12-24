@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>和解防雷法律小常識卡｜看懂「以刑逼民」（A4 單頁列印版）</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar span { font-size: 0.9rem; color: #cbd5e1; }
+  .print-btn {
+    background: #9333ea;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #7e22ce; }
+
+  .sheet {
+    width: 210mm;
+    min-height: 279mm;
+    background: #fff;
+    padding: 9mm 10mm;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-banner {
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #a855f7;
+  }
+  .top-banner h1 { font-size: 16pt; font-weight: 900; }
+  .top-banner p { font-size: 8.6pt; color: #cbd5e1; margin-top: 2px; }
+  .top-tag {
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 8.8pt;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .sec-box {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+  .sec-box.danger { border-color: #f87171; background: #fffafa; }
+  .sec-box.safe { border-color: #4ade80; background: #f0fdf4; }
+  .sec-title {
+    font-size: 10.6pt;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.2px solid #e2e8f0;
+    padding-bottom: 3.5px;
+  }
+  .sec-hint { font-size: 8pt; color: #475569; font-weight: 700; }
+  .red { color: #dc2626; font-weight: 900; }
+  .blue { color: #1d4ed8; font-weight: 800; }
+  .purple { color: #7e22ce; font-weight: 900; }
+
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.4pt;
+    margin-bottom: 5px;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 7px;
+    text-align: left;
+  }
+  .cmp-table th { background: #f1f5f9; font-weight: 900; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 8.4pt;
+    line-height: 1.42;
+    color: #1e293b;
+  }
+  .bullet-list li::before { content: "▪ "; color: #dc2626; font-weight: 900; }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .chk-card {
+    background: #ffffff;
+    border: 1.2px solid #86efac;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 8.2pt;
+    line-height: 1.4;
+  }
+  .chk-card .hd { font-size: 9pt; font-weight: 900; color: #166534; margin-bottom: 2px; }
+
+  .note-strip {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 7px;
+    padding: 5.5px 9px;
+    font-size: 8.2pt;
+    line-height: 1.42;
+  }
+
+  .footer-note {
+    margin-top: auto;
+    border-top: 1.2px dashed #94a3b8;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.6pt;
+    color: #475569;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { width: 100%; min-height: auto; padding: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>📄 本卡專為 <strong>A4 單頁列印</strong> 設計，適合搭配 UNIT 03《肇事預防與處理》延伸微課程發放給學員。</span>
+  <button class="print-btn" onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+</div>
+
+<div class="sheet">
+  <div class="top-banner">
+    <div>
+      <h1>⚖️ 車禍法律小常識卡｜看懂「以刑逼民」與和解防雷</h1>
+      <p>道路交通安全講習 UNIT 03 延伸課程 C1｜為什麼簽了和解書還是被告？一次掌握完美自保 SOP</p>
+    </div>
+    <div class="top-tag">和解簽名前<br>必看防雷卡</div>
+  </div>
+
+  <!-- 一、以刑逼民邏輯 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>一、什麼是「以刑逼民」？（刑事訴訟法第 487 條）</span>
+      <span class="sec-hint">先懂規則，就不怕被嚇到亂簽字</span>
+    </div>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th style="width:18%;">比較項目</th>
+          <th style="width:41%;">單純民事訴訟</th>
+          <th style="width:41%;">刑事附帶民事訴訟（俗稱「以刑逼民」）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>核心目的</b></td>
+          <td>補償受害損害（單純談錢）</td>
+          <td>追究刑事責任＋民事求償（附加案底壓力）</td>
+        </tr>
+        <tr>
+          <td><b>裁判費用</b></td>
+          <td>原告須預先繳納（約求償金額 1.1%）</td>
+          <td><span class="red">完全免繳民事裁判費！</span></td>
+        </tr>
+        <tr>
+          <td><b>談判籌碼</b></td>
+          <td>較低（只涉及金錢賠償）</td>
+          <td><span class="red">極高（面臨前科、易科罰金甚至牢獄風險）</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-strip">
+      <b>🛡️ 遇上假車禍碰瓷「訟棍」怎麼辦？</b>「以刑逼民」的前提是<b>刑事責任可能成立</b>。若對方純屬無中生有、惡意構陷，保留行車紀錄器與現場證據，對方亂提刑事告訴反而可能觸犯<span class="red">刑法「誣告罪」</span>，吃上更重刑責！
+    </div>
+  </div>
+
+  <!-- 二、簽了字還是被告的 3 大隱藏地雷 -->
+  <div class="sec-box danger">
+    <div class="sec-title">
+      <span>二、為什麼「簽了和解書還是被告」？拆解 3 大隱藏地雷</span>
+      <span class="sec-hint">別以為寫「不再追究」就萬無一失</span>
+    </div>
+    <ul class="bullet-list">
+      <li><b>地雷 1｜刑事「告訴權」無法私下拋棄：</b>就算和解書寫明「互不追究、不得再提告」，刑事告訴權屬於公法權利，依法<span class="red">不能透過私人契約預先拋棄</span>！對方拿了錢如果反悔，仍然可以跑去向檢察官提告。</li>
+      <li><b>地雷 2｜沒分清「告訴乃論」vs.「非告訴乃論（公訴罪）」：</b>一般過失傷害屬告訴乃論（撤告就沒事）；但若涉及<span class="red">酒駕公共危險、肇事逃逸、過失致死</span>等非告訴乃論罪，就算私下和解，<span class="red">檢察官仍可主動起訴</span>（和解只能當作爭取緩刑或減刑參考）。</li>
+      <li><b>地雷 3｜家屬「獨立告訴權」連環雷（刑訴 §233）：</b>除了被害人本人，被害人的<span class="red">「配偶」</span>或<span class="red">「法定代理人（如未滿 18 歲之父母）」</span>享有獨立告訴權！就算被害人本人撤告，他們依然可以獨立把你告上法庭。</li>
+    </ul>
+  </div>
+
+  <!-- 三、完美和解 4 大防禦檢核表 -->
+  <div class="sec-box safe">
+    <div class="sec-title">
+      <span>三、終結訴訟噩夢：和解簽名前 4 大自保檢核表</span>
+      <span class="sec-hint">☐ 逐條確認打勾，再交出和解金</span>
+    </div>
+    <div class="check-grid">
+      <div class="chk-card">
+        <div class="hd">☐ 1. 確認罪名性質</div>
+        先釐清案件是「告訴乃論（如過失傷害）」還是「非告訴乃論（如肇逃／酒駕）」，並通知保險公司理賠員一同參與（保險法 §93）。
+      </div>
+      <div class="chk-card">
+        <div class="hd">☐ 2. 斬斷反悔重告後患</div>
+        <b>最穩妥做法：</b>直接進<span class="blue">區公所調解委員會</span>（鄉鎮市調解條例 §28，法院核定且載明不追究即等同撤回告訴）；私下和解則可採「同時簽署告訴狀＋撤回狀」一放一收策略。
+      </div>
+      <div class="chk-card">
+        <div class="hd">☐ 3. 配偶／法定代理人連署</div>
+        談判桌上不能只有被害人本人！務必邀請<span class="red">配偶</span>（或未成年人之<span class="red">父母／法定代理人</span>）共同參與，並在撤回告訴狀或調解書上連署簽名。
+      </div>
+      <div class="chk-card">
+        <div class="hd">☐ 4. 一審辯論終結前＋同步交易</div>
+        撤回告訴死線為<span class="red">「第一審辯論終結前」</span>（逾時撤不掉！）。務必堅持<span class="purple">「一手交錢、一手遞交撤回告訴狀」</span>同時完成，保障雙方權益。
+      </div>
+    </div>
+  </div>
+
+  <!-- 四、終極防線 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>四、終極防線：萬一對方拿了錢卻反悔硬告，你有什麼權利？</span>
+      <span class="sec-hint">民事契約抗辯權</span>
+    </div>
+    <ul class="bullet-list">
+      <li><b>主張「不履行契約」：</b>若和解書已明確約定撤回告訴，對方卻惡意違約硬告或拒絕撤告，你在民事上有權<span class="red">拒絕支付剩餘和解金</span>，甚至反過來向對方請求<span class="blue">違約損害賠償</span>！</li>
+      <li><b>結語提醒：</b>法律是保護雙方的工具，而非二次傷害的武器。遇到複雜傷亡或高額求償案件，務必善用<b>區公所免費調解</b>或諮詢專業律師，讓每一次簽名都真正買回平靜。</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    <span>📌 參考依據：刑事訴訟法 §233、§238、§487、鄉鎮市調解條例 §28、保險法 §93</span>
+    <span>線上互動教材：https://ntccar01.github.io/accident-prevention-2026/ext-c1/</span>
+  </div>
+</div>
+
+</body>
+</html>
